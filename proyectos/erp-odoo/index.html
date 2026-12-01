@@ -975,5 +975,12 @@ addEventListener('keydown',e=>{if(!BD.classList.contains('pres'))return;const t=
 if(location.hash==='#presentar')pstart(false);
 }
 </script>
+<script>
+/* Si se llegó desde el sitio de la vacante, los enlaces de regreso vuelven a ese sitio */
+(function(){try{var K='fgg-origin-odoo',q=new URLSearchParams(location.search).get('from'),o=sessionStorage.getItem(K);
+if(q==='td_ia'){o=q;sessionStorage.setItem(K,q);history.replaceState(null,'',location.pathname+location.hash)}
+if(o==='td_ia'){var b=document.querySelector('.gnav .back');if(b){b.href='/td_ia/';b.textContent='← Volver al perfil'}
+document.querySelectorAll('a[href="/"]').forEach(function(a){a.href='/td_ia/'})}}catch(e){}})();
+</script>
 </body>
 </html>
