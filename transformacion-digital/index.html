@@ -139,18 +139,46 @@ main{display:flex;flex-direction:column;gap:12px;padding-bottom:12px}
 .step .tg{color:var(--mut);font-size:14px;margin-top:10px;line-height:1.55}
 .step .eg{margin-top:auto;padding-top:18px;font-size:13px;color:var(--ink);opacity:.85;line-height:1.45;border-top:1px solid var(--ln);margin-top:18px}
 
-/* TRAYECTORIA */
-.roles{display:flex;flex-direction:column;gap:12px;margin-top:52px;text-align:left}
-.role{background:var(--tile);border-radius:28px;padding:44px;display:grid;grid-template-columns:240px 1fr;gap:44px}
-.role .when{font-size:14px;font-weight:600;color:var(--blue)}
-.role .co{font-size:15px;color:var(--mut);margin-top:10px;line-height:1.45}
-.role .nm{font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:600;letter-spacing:-.028em;line-height:1.12}
-.role ul{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:12px}
-.role li{position:relative;padding-left:22px;font-size:16px;line-height:1.5;opacity:.9}
-.role li::before{content:'';position:absolute;left:0;top:10px;width:7px;height:7px;border-radius:50%;background:var(--blue)}
-.role:nth-child(2) .when{color:#7b61ff}.role:nth-child(2) li::before{background:#7b61ff}
-.role:nth-child(3) .when{color:#d946a8}.role:nth-child(3) li::before{background:#d946a8}
-.role:nth-child(4) .when{color:#e8890c}.role:nth-child(4) li::before{background:#e8890c}
+/* TRAYECTORIA (línea de tiempo interactiva) */
+.tl{margin-top:52px;text-align:left}
+.ribbon{position:relative;height:56px;margin:0 4px}
+.ribbon .track{position:absolute;left:0;right:0;top:22px;height:10px;border-radius:10px;background:var(--tile)}
+.ribbon .seg{position:absolute;top:18px;height:18px;border-radius:9px;border:0;cursor:pointer;background:var(--c);opacity:.35;transition:opacity .3s,transform .3s;padding:0}
+.ribbon .seg:hover{opacity:.7}
+.ribbon .seg[aria-selected="true"]{opacity:1;transform:scaleY(1.25)}
+.ribbon .yr{position:absolute;top:42px;font-size:11px;color:var(--mut);transform:translateX(-50%);white-space:nowrap}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.tab{--c:var(--blue);position:relative;background:var(--tile);border:0;border-radius:18px;padding:20px 22px 22px;color:var(--ink);font-family:inherit;cursor:pointer;text-align:left;transition:background .25s,color .25s,transform .25s}
+.tab:hover{transform:translateY(-2px)}
+.tab:focus-visible,.seg:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.tab .y{font-size:1.5rem;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.tab .r{font-size:13px;color:var(--mut);margin-top:6px;line-height:1.3}
+.tab::after{content:'';position:absolute;left:22px;right:22px;bottom:10px;height:3px;border-radius:3px;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff}
+.tab[aria-selected="true"] .r{color:#a1a1a6}
+.tab[aria-selected="true"]::after{transform:scaleX(1)}
+.detail{--c:var(--blue);margin-top:12px;background:var(--tile);border-radius:28px;padding:52px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:52px}
+.detail[hidden]{display:none}
+.detail.show{animation:fadeUp .5s cubic-bezier(.28,.11,.32,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.dv .hv{font-size:clamp(3rem,5.6vw,4.6rem);font-weight:600;letter-spacing:-.045em;line-height:.95;color:var(--c);white-space:nowrap}
+.dv .hl{font-size:15px;color:var(--mut);margin-top:12px;line-height:1.35}
+.dv .dur{margin-top:30px}
+.dv .dur .top{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mut);margin-bottom:8px}
+.dv .bar{height:5px;border-radius:5px;background:rgba(0,0,0,.1);overflow:hidden}
+.dv .fill{height:100%;width:0;border-radius:5px;background:var(--c);transition:width .9s cubic-bezier(.28,.11,.32,1)}
+.dv .co{font-size:14px;color:var(--mut);margin-top:26px;line-height:1.5}
+.dm .when{font-size:14px;font-weight:600;color:var(--c)}
+.dm .nm{font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:600;letter-spacing:-.028em;line-height:1.1;margin-top:6px}
+.dm .org{color:var(--mut);margin-top:8px;font-size:17px}
+.dm ul{list-style:none;margin-top:22px;display:flex;flex-direction:column;gap:13px}
+.dm li{position:relative;padding-left:22px;font-size:16px;line-height:1.5;opacity:.9}
+.dm li::before{content:'';position:absolute;left:0;top:10px;width:7px;height:7px;border-radius:50%;background:var(--c)}
+.dm .kpis .kp{background:#fff}
+.tlnav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:13px;color:var(--mut)}
+.tlnav button{border:1px solid var(--ln);background:#fff;color:var(--ink);font:500 14px var(--font);border-radius:980px;padding:9px 16px;cursor:pointer;min-height:40px}
+.tlnav button:hover{border-color:var(--ink)}
+.tlnav button:disabled{opacity:.35;cursor:default}
 
 /* ESPECIALIDAD */
 .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:44px;max-width:900px;margin-left:auto;margin-right:auto}
@@ -226,7 +254,9 @@ footer span{display:block;max-width:1024px;margin:0 auto}
   .fr{grid-template-columns:1fr}
   .orc{grid-template-columns:1fr}
   .steps{grid-template-columns:repeat(2,1fr)}
-  .role{grid-template-columns:1fr;gap:18px;padding:36px 28px}
+  .detail{grid-template-columns:1fr;gap:30px;padding:36px 28px}
+  .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tab{padding:16px 16px 20px}.tab .y{font-size:1.2rem}.tab::after{left:16px;right:16px}
   .stats{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:860px){.gnav .links{display:none}}
@@ -435,42 +465,68 @@ footer span{display:block;max-width:1024px;margin:0 auto}
 <section class="tile white" id="trayectoria"><div class="inner">
   <div class="eyebrow rv" data-i18n="exp.kicker">Trayectoria</div>
   <h2 class="h2 rv" data-i18n="exp.h">Transformación con <span class="grad">resultados en cada etapa.</span></h2>
-  <div class="roles">
-    <div class="role rv">
-      <div><div class="when" data-i18n="e1.w">05/2026 – Presente</div><div class="co" data-i18n="e1.c">Consultoría Independiente · Firmas legales y organizaciones gremiales</div></div>
-      <div><div class="nm" data-i18n="e1.n">Consultor Senior de Transformación Digital y TI</div>
-        <ul>
-          <li data-i18n="e1.1">Desplegué el 90% de 75 controles ISO 27001 sin interrumpir la operación, con 99% de procesos sin observaciones, al conducir un plan por fases con los dueños de proceso.</li>
-          <li data-i18n="e1.2">Rescaté las plataformas LMS y CRM de ~70 usuarios, del 20% al 90% de funcionalidad en uso, al reconfigurar flujos y acompañar la adopción; digitalicé la gestión documental (DMS) de una firma de 35 usuarios en 4 meses.</li>
-        </ul></div>
+  <p class="p rv" data-i18n="exp.p">Elige una etapa en la línea de tiempo para ver el reto, el resultado clave y lo que lo hizo posible.</p>
+  <div class="tl rv">
+    <div class="ribbon" id="ribbon" aria-hidden="true"></div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Trayectoria">
+      <button class="tab" role="tab" id="tab-0" aria-controls="det-0" style="--c:#e8890c"><div class="y">2010–2020</div><div class="r">International Schools Partnership</div></button>
+      <button class="tab" role="tab" id="tab-1" aria-controls="det-1" style="--c:#d946a8"><div class="y">2020–2025</div><div class="r">SUEZ → VEOLIA</div></button>
+      <button class="tab" role="tab" id="tab-2" aria-controls="det-2" style="--c:#7b61ff"><div class="y">2025–2026</div><div class="r">Human Corporis</div></button>
+      <button class="tab" role="tab" id="tab-3" aria-controls="det-3" style="--c:#0071e3"><div class="y">2026 – <span data-i18n="e1.now">hoy</span></div><div class="r" data-i18n="e1.tab">Consultoría independiente</div></button>
     </div>
-    <div class="role rv">
-      <div><div class="when">08/2025 – 04/2026</div><div class="co" data-i18n="e2.c">Human Corporis · México, Perú, Colombia · ~350 usuarios · reporte al CEO y Consejo</div></div>
-      <div><div class="nm">LATAM IT Manager</div>
+
+    <div class="detail" id="det-0" role="tabpanel" aria-labelledby="tab-0" style="--c:#e8890c" data-m="120" hidden>
+      <div class="dv"><div class="hv">3 → 12</div><div class="hl" data-i18n="e4.hl">campus soportados en 5 años con un modelo operativo replicable</div>
+        <div class="dur"><div class="top"><span>08/2010</span><span>07/2020</span></div><div class="bar"><div class="fill"></div></div></div>
+        <div class="co" data-i18n="e4.c">International Schools Partnership · México · reporte a Reino Unido</div></div>
+      <div class="dm"><div class="when">08/2010 – 07/2020</div><div class="nm" data-i18n="e4.n">Subdirector de TI</div><div class="org">International Schools Partnership</div>
         <ul>
-          <li data-i18n="e2.1">Diseñé una solución de IA generativa que integra Oracle NetSuite con Claude AI vía MCP, reduciendo 70% el tiempo de reportes financieros (reconocida por Oracle), al habilitar consultas en lenguaje natural sobre datos del ERP.</li>
-          <li data-i18n="e2.2">Impulsé la adopción de NetSuite del 25% al 90% en 3 países, al estandarizar procesos bajo un gobierno unificado.</li>
-          <li data-i18n="e2.3">Aceleré la facturación de 48 horas a 3 minutos con cumplimiento ante SAT, SUNAT y DIAN, al automatizar la facturación electrónica; implanté el SGSI ISO 27001:2022 en 4 meses.</li>
-        </ul></div>
+          <li data-i18n="e4.1">Escalé la plataforma tecnológica de 3 a 12 campus en 5 años, al diseñar un modelo operativo replicable, e implementé ERP, CRM y LMS para +900 usuarios con gestión del cambio.</li>
+          <li data-i18n="e4.2">Elevé la satisfacción de usuarios de 60% a 94% con KPIs de servicio ITIL, y optimicé 12% el presupuesto de TI al migrar servicios a la nube.</li>
+        </ul>
+        <div class="kpis"><span class="kp" data-i18n="e4.k1">+900 usuarios</span><span class="kp" data-i18n="e4.k2">60% → 94% satisfacción</span><span class="kp" data-i18n="e4.k3">−12% presupuesto de TI</span></div></div>
     </div>
-    <div class="role rv">
-      <div><div class="when">11/2020 – 07/2025</div><div class="co" data-i18n="e3.c">SUEZ → VEOLIA · México, Colombia · 9 unidades de negocio · CAPEX $22MM MXN · reporte a Francia y España</div></div>
-      <div><div class="nm" data-i18n="e3.n">Gerente de TI LATAM</div>
+
+    <div class="detail" id="det-1" role="tabpanel" aria-labelledby="tab-1" style="--c:#d946a8" data-m="56" hidden>
+      <div class="dv"><div class="hv">9</div><div class="hl" data-i18n="e3.hl">unidades de negocio integradas IT/OT tras la fusión, con 100% de continuidad operativa</div>
+        <div class="dur"><div class="top"><span>11/2020</span><span>07/2025</span></div><div class="bar"><div class="fill"></div></div></div>
+        <div class="co" data-i18n="e3.c">SUEZ → VEOLIA · México, Colombia · 9 unidades de negocio · CAPEX $22MM MXN · reporte a Francia y España</div></div>
+      <div class="dm"><div class="when">11/2020 – 07/2025</div><div class="nm" data-i18n="e3.n">Gerente de TI LATAM</div><div class="org">SUEZ → VEOLIA</div>
         <ul>
           <li data-i18n="e3.1">Encabecé la integración tecnológica post-fusión SUEZ–VEOLIA, consolidando IT/OT de 9 unidades con 100% de continuidad operativa, al alinear stakeholders locales y corporativos.</li>
           <li data-i18n="e3.2">Transformé la operación de 300 usuarios con el ERP ENWIS (Microsoft Dynamics): 99.7% de disponibilidad, −60% en tiempos de proceso y −50% en incidentes, al dirigir su implementación en 18 meses (CAPEX $19MM MXN).</li>
           <li data-i18n="e3.3">Generé un diferenciador en licitaciones, ofreciendo autogestión y trazabilidad digital a clientes, al integrar ENWIS con Movilform (CAPEX $3MM MXN).</li>
           <li data-i18n="e3.4">Reduje 6% el OPEX anual de TI ($5MM MXN) con 100% de cumplimiento de SLAs, al optimizar servicios y proveedores; definí la hoja de ruta de migración a SAP y el DRP con RTO/RPO.</li>
-        </ul></div>
+        </ul>
+        <div class="kpis"><span class="kp" data-i18n="e3.k1">99.7% disponibilidad</span><span class="kp" data-i18n="e3.k2">−60% tiempos de proceso</span><span class="kp" data-i18n="e3.k3">−6% OPEX</span></div></div>
     </div>
-    <div class="role rv">
-      <div><div class="when">08/2010 – 07/2020</div><div class="co" data-i18n="e4.c">International Schools Partnership · México · reporte a Reino Unido</div></div>
-      <div><div class="nm" data-i18n="e4.n">Subdirector de TI</div>
+
+    <div class="detail" id="det-2" role="tabpanel" aria-labelledby="tab-2" style="--c:#7b61ff" data-m="9" hidden>
+      <div class="dv"><div class="hv">−70%</div><div class="hl" data-i18n="e2.hl">tiempo de reportes financieros con IA generativa (reconocida por Oracle)</div>
+        <div class="dur"><div class="top"><span>08/2025</span><span>04/2026</span></div><div class="bar"><div class="fill"></div></div></div>
+        <div class="co" data-i18n="e2.c">Human Corporis · México, Perú, Colombia · ~350 usuarios · reporte al CEO y Consejo</div></div>
+      <div class="dm"><div class="when">08/2025 – 04/2026</div><div class="nm">LATAM IT Manager</div><div class="org">Human Corporis</div>
         <ul>
-          <li data-i18n="e4.1">Escalé la plataforma tecnológica de 3 a 12 campus en 5 años, al diseñar un modelo operativo replicable, e implementé ERP, CRM y LMS para +900 usuarios con gestión del cambio.</li>
-          <li data-i18n="e4.2">Elevé la satisfacción de usuarios de 60% a 94% con KPIs de servicio ITIL, y optimicé 12% el presupuesto de TI al migrar servicios a la nube.</li>
-        </ul></div>
+          <li data-i18n="e2.1">Diseñé una solución de IA generativa que integra Oracle NetSuite con Claude AI vía MCP, reduciendo 70% el tiempo de reportes financieros (reconocida por Oracle), al habilitar consultas en lenguaje natural sobre datos del ERP.</li>
+          <li data-i18n="e2.2">Impulsé la adopción de NetSuite del 25% al 90% en 3 países, al estandarizar procesos bajo un gobierno unificado.</li>
+          <li data-i18n="e2.3">Aceleré la facturación de 48 horas a 3 minutos con cumplimiento ante SAT, SUNAT y DIAN, al automatizar la facturación electrónica; implanté el SGSI ISO 27001:2022 en 4 meses.</li>
+        </ul>
+        <div class="kpis"><span class="kp" data-i18n="e2.k1">NetSuite 25% → 90%</span><span class="kp" data-i18n="e2.k2">Facturación 48 h → 3 min</span><span class="kp">ISO 27001:2022</span></div></div>
     </div>
+
+    <div class="detail" id="det-3" role="tabpanel" aria-labelledby="tab-3" style="--c:#0071e3" data-m="8" hidden>
+      <div class="dv"><div class="hv">90%</div><div class="hl" data-i18n="e1.hl">de 75 controles ISO 27001 desplegados sin interrumpir la operación</div>
+        <div class="dur"><div class="top"><span>05/2026</span><span data-i18n="e1.pres">Presente</span></div><div class="bar"><div class="fill"></div></div></div>
+        <div class="co" data-i18n="e1.c">Consultoría Independiente · Firmas legales y organizaciones gremiales</div></div>
+      <div class="dm"><div class="when" data-i18n="e1.w">05/2026 – Presente</div><div class="nm" data-i18n="e1.n">Consultor Senior de Transformación Digital y TI</div><div class="org" data-i18n="e1.org">Consultoría Independiente</div>
+        <ul>
+          <li data-i18n="e1.1">Desplegué el 90% de 75 controles ISO 27001 sin interrumpir la operación, con 99% de procesos sin observaciones, al conducir un plan por fases con los dueños de proceso.</li>
+          <li data-i18n="e1.2">Rescaté las plataformas LMS y CRM de ~70 usuarios, del 20% al 90% de funcionalidad en uso, al reconfigurar flujos y acompañar la adopción; digitalicé la gestión documental (DMS) de una firma de 35 usuarios en 4 meses.</li>
+        </ul>
+        <div class="kpis"><span class="kp" data-i18n="e1.k1">99% sin observaciones</span><span class="kp" data-i18n="e1.k2">LMS/CRM 20% → 90%</span><span class="kp" data-i18n="e1.k3">DMS en 4 meses</span></div></div>
+    </div>
+
+    <div class="tlnav"><button type="button" id="tlPrev" data-i18n="tl.prev">← Anterior</button><span id="tlPos">1 / 4</span><button type="button" id="tlNext" data-i18n="tl.next">Siguiente →</button></div>
   </div>
 </div></section>
 
@@ -591,6 +647,13 @@ const EN={
  'm2.n':'Model the business','m2.t':'Business case, CAPEX/OPEX and operating model before choosing technology.','m2.e':'ERP with $19M MXN CAPEX; −6% annual IT OPEX.',
  'm3.n':'Execute in phases','m3.t':'Agile delivery with process owners and change management from day one.','m3.e':'Phased ISO 27001 with no operational disruption.',
  'm4.n':'Measure and scale','m4.t':'Adoption and business metrics that justify the next step.','m4.e':'NetSuite adoption from 25% to 90% across 3 countries.',
+ 'exp.p':'Pick a stage on the timeline to see the challenge, the key result and what made it possible.',
+ 'e1.now':'today','e1.tab':'Independent consulting','e1.pres':'Present','e1.org':'Independent Consulting',
+ 'e1.hl':'of 75 ISO 27001 controls deployed with no operational disruption','e1.k1':'99% without findings','e1.k2':'LMS/CRM 20% → 90%','e1.k3':'DMS in 4 months',
+ 'e2.hl':'financial reporting time with generative AI (recognized by Oracle)','e2.k1':'NetSuite 25% → 90%','e2.k2':'Invoicing 48 h → 3 min',
+ 'e3.hl':'business units integrated IT/OT after the merger, with 100% operational continuity','e3.k1':'99.7% availability','e3.k2':'−60% process time','e3.k3':'−6% OPEX',
+ 'e4.hl':'campuses supported in 5 years with a replicable operating model','e4.k1':'900+ users','e4.k2':'60% → 94% satisfaction','e4.k3':'−12% IT budget',
+ 'tl.prev':'← Previous','tl.next':'Next →',
  'exp.kicker':'Experience','exp.h':'Transformation with <span class="grad">results at every stage.</span>',
  'e1.w':'05/2026 – Present','e1.c':'Independent Consulting · Law firms and trade associations','e1.n':'Senior Digital Transformation and IT Consultant',
  'e1.1':'Deployed 90% of 75 ISO 27001 controls with no operational disruption and 99% of processes without findings, by running a phased plan with process owners.',
@@ -648,6 +711,37 @@ counters();
   else{try{l=localStorage.getItem('fgg-lang');}catch(e){}}
   if(l==='en')setLang('en');
 })();
+/* línea de tiempo de trayectoria */
+{
+  const tabs=[...document.querySelectorAll('#tabs .tab')],dets=tabs.map((t,i)=>document.getElementById('det-'+i));
+  const rib=document.getElementById('ribbon'),pos=document.getElementById('tlPos'),prev=document.getElementById('tlPrev'),next=document.getElementById('tlNext');
+  /* meses desde 2010-08 hasta el fin de cada etapa; la última llega a 2026-12 */
+  const START=2010*12+7,END=2026*12+11,span=END-START;
+  const R=[[2010,8,2020,7,'#e8890c'],[2020,11,2025,7,'#d946a8'],[2025,8,2026,4,'#7b61ff'],[2026,5,2026,12,'#0071e3']];
+  const pct=(y,m)=>((y*12+m-1)-START)/span*100;
+  rib.innerHTML='<div class="track"></div>'+R.map((r,i)=>{const a=pct(r[0],r[1]),b=pct(r[2],r[3]);return '<button class="seg" tabindex="-1" data-i="'+i+'" style="--c:'+r[4]+';left:'+a+'%;width:max(10px,'+(b-a)+'%)"></button>';}).join('')
+    +[2010,2015,2020,2025].map(y=>'<span class="yr" style="left:'+Math.max(0,pct(y,1)).toFixed(2)+'%'+(y===2010?';transform:none':'')+'">'+y+'</span>').join('');
+  rib.removeAttribute('aria-hidden');rib.querySelectorAll('.seg').forEach(s=>{s.setAttribute('aria-hidden','true');s.onclick=()=>show(+s.dataset.i,true);});
+  const maxM=Math.max(...dets.map(d=>+d.dataset.m));
+  let cur=-1;
+  function show(i,focus){
+    if(i===cur)return;cur=i;
+    tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1;});
+    rib.querySelectorAll('.seg').forEach((s,j)=>s.setAttribute('aria-selected',j===i));
+    dets.forEach((d,j)=>{d.hidden=j!==i;d.classList.remove('show');const f=d.querySelector('.fill');if(f)f.style.width='0';});
+    const d=dets[i];void d.offsetWidth;d.classList.add('show');
+    requestAnimationFrame(()=>{d.querySelector('.fill').style.width=Math.max(6,+d.dataset.m/maxM*100)+'%';});
+    pos.textContent=(i+1)+' / '+tabs.length;prev.disabled=i===0;next.disabled=i===tabs.length-1;
+    if(focus)tabs[i].focus({preventScroll:true});
+    try{gtag('event','timeline_stage',{stage:i,page:'td'});}catch(e){}
+  }
+  tabs.forEach((t,i)=>{t.onclick=()=>show(i);t.onkeydown=e=>{
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();show(Math.min(i+1,tabs.length-1),true);}
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();show(Math.max(i-1,0),true);}
+    if(e.key==='Home'){e.preventDefault();show(0,true);}if(e.key==='End'){e.preventDefault();show(tabs.length-1,true);}};});
+  prev.onclick=()=>show(Math.max(cur-1,0));next.onclick=()=>show(Math.min(cur+1,tabs.length-1));
+  show(tabs.length-1);
+}
 /*wajs:ini*/
 /* ── chat que abre WhatsApp (nada se envía hasta que la persona pulsa enviar en WhatsApp) ── */
 (function(){
