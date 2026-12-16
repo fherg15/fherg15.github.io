@@ -91,24 +91,51 @@ main{display:flex;flex-direction:column;gap:12px;padding-bottom:12px}
 .spec .n{font-size:clamp(2.4rem,5.4vw,4rem);font-weight:600;letter-spacing:-.035em;line-height:1}
 .spec .l{font-size:14px;color:var(--mut);margin-top:10px;line-height:1.3}
 
-/* FIT: requisito → evidencia */
-.fit{display:flex;flex-direction:column;gap:12px;margin-top:52px;text-align:left}
-.fr{display:grid;grid-template-columns:320px 1fr;gap:0;background:var(--tile);border-radius:28px;overflow:hidden}
-.fr .rq{background:var(--blk2);color:#f5f5f7;padding:36px 32px;display:flex;flex-direction:column;gap:14px}
-.fr .no{font-size:12px;font-weight:700;letter-spacing:.08em;color:#2997ff}
-.fr:nth-child(2) .no{color:#9b7bff}.fr:nth-child(3) .no{color:#f472b6}.fr:nth-child(4) .no{color:#ff9a6b}.fr:nth-child(5) .no{color:#4fd6c4}
-.fr .rt{font-size:clamp(1.3rem,2vw,1.6rem);font-weight:600;letter-spacing:-.025em;line-height:1.15}
-.fr .rs{font-size:14px;color:#a1a1a6;line-height:1.45}
-.fr .ev{padding:36px 36px 34px}
-.fr .evh{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+/* FIT interactivo: requisito → evidencia */
+.fitx{display:grid;grid-template-columns:330px minmax(0,1fr);gap:12px;margin-top:52px;text-align:left;align-items:start}
+.ftabs{display:flex;flex-direction:column;gap:10px}
+.ftab{--c:var(--blue);position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:10px;align-items:start;text-align:left;background:var(--tile);border:0;border-radius:18px;padding:18px 20px;color:var(--ink);font-family:inherit;cursor:pointer;transition:background .25s,color .25s,transform .25s;overflow:hidden}
+.ftab:hover{transform:translateX(3px)}
+.ftab:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.ftab .no{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--c);padding-top:3px}
+.ftab .tt{font-size:16px;font-weight:600;letter-spacing:-.015em;line-height:1.3}
+.ftab .dots{grid-column:2;display:flex;gap:5px}
+.ftab .dots i{width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.35}
+.ftab::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--c);transform:scaleY(0);transition:transform .35s}
+.ftab[aria-selected="true"]{background:var(--blk2);color:#f5f5f7}
+.ftab[aria-selected="true"]::before{transform:scaleY(1)}
+.ftab[aria-selected="true"] .dots i{opacity:1}
+.fpanels{min-width:0}
+.fr{--c:var(--blue);display:grid;grid-template-columns:260px minmax(0,1fr);background:var(--tile);border-radius:28px;overflow:hidden;min-height:100%}
+.fr[hidden]{display:none}
+.fr.show{animation:fadeUp .5s cubic-bezier(.28,.11,.32,1)}
+.fr .rq{background:var(--blk2);color:#f5f5f7;padding:36px 30px;display:flex;flex-direction:column}
+.fr .hv{font-size:clamp(2.4rem,4vw,3.4rem);font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--c);filter:brightness(1.35)}
+.fr .hl{font-size:14px;color:#a1a1a6;margin-top:12px;line-height:1.4}
+.fr .req{margin-top:auto;padding-top:26px;border-top:1px solid rgba(255,255,255,.12);margin-top:28px}
+.fr .req .evh{color:#86868b}
+.fr .rs{font-size:14px;color:#d2d2d7;line-height:1.5;margin-top:8px}
+.fr .ev{padding:36px 34px 32px}
+.fr .evh{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .fr ul{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:14px}
 .fr li{position:relative;padding-left:22px;font-size:16px;line-height:1.5;color:var(--ink)}
-.fr li::before{content:'';position:absolute;left:0;top:10px;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.fr li::before{content:'';position:absolute;left:0;top:10px;width:7px;height:7px;border-radius:50%;background:var(--c)}
 .fr li b{font-weight:600}
-.fr li .src{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.fr.show li{animation:fadeUp .5s cubic-bezier(.28,.11,.32,1) both}
+.fr.show li:nth-child(2){animation-delay:.08s}.fr.show li:nth-child(3){animation-delay:.16s}.fr.show li:nth-child(4){animation-delay:.24s}
+.fr .kp{background:#fff}
+.fpanels .tlnav button{background:#fff}
 .kpis{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .kp{display:inline-block;font-size:13px;font-weight:600;padding:7px 15px;border-radius:980px;background:#fff;color:var(--ink);border:1px solid var(--ln)}
 .dark .kp,.orc .kp{background:rgba(255,255,255,.1);color:#f5f5f7;border:0}
+@media(max-width:1000px){
+  .fitx{grid-template-columns:1fr}
+  .ftabs{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:2px 20px 6px}
+  .ftabs::-webkit-scrollbar{display:none}
+  .ftab{flex:0 0 240px;scroll-snap-align:start}
+  .ftab:hover{transform:none}
+}
+@media(max-width:760px){.fr .rq,.fr .ev{padding:28px 24px}}
 
 /* IA (tile negro) */
 .orc{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-top:48px;text-align:left}
@@ -269,7 +296,6 @@ footer span{display:block;max-width:1024px;margin:0 auto}
   .spec .sp{border-left:0;border-top:1px solid var(--ln);padding:24px 10px}
   .spec .sp:first-child{border-top:0}
   .stats,.edu,.steps{grid-template-columns:1fr}
-  .fr .rq,.fr .ev{padding:28px 24px}
   .orc .big{padding:30px 26px}
   .btn{font-size:16px}
 }
@@ -324,13 +350,20 @@ footer span{display:block;max-width:1024px;margin:0 auto}
   <h2 class="h2 rv" data-i18n="fit.h">Lo que el rol exige, <span class="grad">y dónde ya lo he demostrado.</span></h2>
   <p class="p rv" data-i18n="fit.p">Cada requisito de un liderazgo senior en transformación digital y estrategia de negocio, contrastado con evidencia concreta de mi trayectoria.</p>
 
-  <div class="fit">
-    <!-- 1 -->
-    <div class="fr rv">
+  <div class="fitx rv">
+    <div class="ftabs" role="tablist" aria-label="Requisitos">
+      <button class="ftab" role="tab" id="ft-0" aria-controls="fp-0" style="--c:#0071e3"><span class="no">01</span><span class="tt" data-i18n="f1.t">Proyectos de alto impacto en transformación digital e implementación tecnológica</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+      <button class="ftab" role="tab" id="ft-1" aria-controls="fp-1" style="--c:#7b61ff"><span class="no">02</span><span class="tt" data-i18n="f2.t">Estructuración de problemas complejos y modelado de negocio</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+      <button class="ftab" role="tab" id="ft-2" aria-controls="fp-2" style="--c:#d946a8"><span class="no">03</span><span class="tt" data-i18n="f3.t">Gestión de múltiples stakeholders</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+      <button class="ftab" role="tab" id="ft-3" aria-controls="fp-3" style="--c:#e8890c"><span class="no">04</span><span class="tt" data-i18n="f4.t">Mentalidad ágil, orientada a resultados y crecimiento del negocio</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+      <button class="ftab" role="tab" id="ft-4" aria-controls="fp-4" style="--c:#00a6a6"><span class="no">05</span><span class="tt" data-i18n="f5.t">Soluciones de IA aplicadas al negocio</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    </div>
+    <div class="fpanels">
+    <div class="fr" id="fp-0" role="tabpanel" aria-labelledby="ft-0" style="--c:#0071e3" hidden>
       <div class="rq">
-        <span class="no">01</span>
-        <div class="rt" data-i18n="f1.t">Proyectos de alto impacto en transformación digital e implementación tecnológica</div>
-        <div class="rs" data-i18n="f1.s">Liderazgo de proyectos de transformación digital, análisis de negocio o implementación tecnológica durante 8+ años.</div>
+        <div class="hv">20+</div>
+        <div class="hl" data-i18n="f1.hl">años de trayectoria, 16 dirigiendo tecnología en multinacionales</div>
+        <div class="req"><span class="evh" data-i18n="rq">Lo que pide el rol</span><div class="rs" data-i18n="f1.s">Liderazgo de proyectos de transformación digital, análisis de negocio o implementación tecnológica durante 8+ años.</div></div>
       </div>
       <div class="ev">
         <div class="evh" data-i18n="ev">Evidencia</div>
@@ -343,12 +376,11 @@ footer span{display:block;max-width:1024px;margin:0 auto}
         <div class="kpis"><span class="kp">CAPEX $22MM MXN</span><span class="kp">Oracle NetSuite</span><span class="kp">Microsoft Dynamics</span><span class="kp">SAP</span></div>
       </div>
     </div>
-    <!-- 2 -->
-    <div class="fr rv">
+    <div class="fr" id="fp-1" role="tabpanel" aria-labelledby="ft-1" style="--c:#7b61ff" hidden>
       <div class="rq">
-        <span class="no">02</span>
-        <div class="rt" data-i18n="f2.t">Estructuración de problemas complejos y modelado de negocio</div>
-        <div class="rs" data-i18n="f2.s">Convertir problemas ambiguos en hojas de ruta, business cases y modelos operativos.</div>
+        <div class="hv">9</div>
+        <div class="hl" data-i18n="f2.hl">unidades de negocio integradas IT/OT tras la fusión, con 100% de continuidad operativa</div>
+        <div class="req"><span class="evh" data-i18n="rq">Lo que pide el rol</span><div class="rs" data-i18n="f2.s">Convertir problemas ambiguos en hojas de ruta, business cases y modelos operativos.</div></div>
       </div>
       <div class="ev">
         <div class="evh" data-i18n="ev">Evidencia</div>
@@ -361,12 +393,11 @@ footer span{display:block;max-width:1024px;margin:0 auto}
         <div class="kpis"><span class="kp" data-i18n="f2.k1">Integración en M&amp;A</span><span class="kp">Business case</span><span class="kp" data-i18n="f2.k3">Hojas de ruta</span></div>
       </div>
     </div>
-    <!-- 3 -->
-    <div class="fr rv">
+    <div class="fr" id="fp-2" role="tabpanel" aria-labelledby="ft-2" style="--c:#d946a8" hidden>
       <div class="rq">
-        <span class="no">03</span>
-        <div class="rt" data-i18n="f3.t">Gestión de múltiples stakeholders</div>
-        <div class="rs" data-i18n="f3.s">Alinear a dirección general, consejos, corporativos internacionales y dueños de proceso.</div>
+        <div class="hv">FR · ES · UK</div>
+        <div class="hl" data-i18n="f3.hl">corporativos a los que he reportado, además de CEO y Consejo en LATAM</div>
+        <div class="req"><span class="evh" data-i18n="rq">Lo que pide el rol</span><div class="rs" data-i18n="f3.s">Alinear a dirección general, consejos, corporativos internacionales y dueños de proceso.</div></div>
       </div>
       <div class="ev">
         <div class="evh" data-i18n="ev">Evidencia</div>
@@ -379,12 +410,11 @@ footer span{display:block;max-width:1024px;margin:0 auto}
         <div class="kpis"><span class="kp" data-i18n="f3.k1">CEO y Consejo</span><span class="kp" data-i18n="f3.k2">Francia · España · Reino Unido</span><span class="kp" data-i18n="f3.k3">3 países LATAM</span></div>
       </div>
     </div>
-    <!-- 4 -->
-    <div class="fr rv">
+    <div class="fr" id="fp-3" role="tabpanel" aria-labelledby="ft-3" style="--c:#e8890c" hidden>
       <div class="rq">
-        <span class="no">04</span>
-        <div class="rt" data-i18n="f4.t">Mentalidad ágil, orientada a resultados y crecimiento del negocio</div>
-        <div class="rs" data-i18n="f4.s">Entregar valor rápido, medirlo y convertirlo en ventaja para el negocio.</div>
+        <div class="hv">48 h → 3 min</div>
+        <div class="hl" data-i18n="f4.hl">tiempo de facturación, con cumplimiento ante SAT, SUNAT y DIAN</div>
+        <div class="req"><span class="evh" data-i18n="rq">Lo que pide el rol</span><div class="rs" data-i18n="f4.s">Entregar valor rápido, medirlo y convertirlo en ventaja para el negocio.</div></div>
       </div>
       <div class="ev">
         <div class="evh" data-i18n="ev">Evidencia</div>
@@ -397,12 +427,11 @@ footer span{display:block;max-width:1024px;margin:0 auto}
         <div class="kpis"><span class="kp">Agile / Scrum</span><span class="kp" data-i18n="f4.k2">Gestión del cambio</span><span class="kp">ITIL</span></div>
       </div>
     </div>
-    <!-- 5 -->
-    <div class="fr rv">
+    <div class="fr" id="fp-4" role="tabpanel" aria-labelledby="ft-4" style="--c:#00a6a6" hidden>
       <div class="rq">
-        <span class="no">05</span>
-        <div class="rt" data-i18n="f5.t">Soluciones de IA aplicadas al negocio</div>
-        <div class="rs" data-i18n="f5.s">Llevar la IA generativa de la idea a un resultado de negocio medible.</div>
+        <div class="hv">−70%</div>
+        <div class="hl" data-i18n="f5.hl">tiempo de reportes financieros con IA generativa, caso reconocido por Oracle</div>
+        <div class="req"><span class="evh" data-i18n="rq">Lo que pide el rol</span><div class="rs" data-i18n="f5.s">Llevar la IA generativa de la idea a un resultado de negocio medible.</div></div>
       </div>
       <div class="ev">
         <div class="evh" data-i18n="ev">Evidencia</div>
@@ -413,6 +442,8 @@ footer span{display:block;max-width:1024px;margin:0 auto}
         </ul>
         <div class="kpis"><span class="kp" data-i18n="f5.k1">IA generativa</span><span class="kp">MCP</span><span class="kp">Claude AI</span><span class="kp">AWS</span></div>
       </div>
+    </div>
+      <div class="tlnav"><button type="button" id="fPrev" data-i18n="tl.prev">← Anterior</button><span id="fPos">1 / 5</span><button type="button" id="fNext" data-i18n="tl.next">Siguiente →</button></div>
     </div>
   </div>
 </div></section>
@@ -454,7 +485,7 @@ footer span{display:block;max-width:1024px;margin:0 auto}
   <div class="eyebrow rv" data-i18n="m.kicker">Cómo trabajo</div>
   <h2 class="h2 rv" data-i18n="m.h">Estructurar, modelar, ejecutar, <span class="grad">medir.</span></h2>
   <div class="steps">
-    <div class="step rv"><div class="k grad">01</div><div class="nm" data-i18n="m1.n">Estructurar el problema</div><div class="tg" data-i18n="m1.t">Separar síntomas de causas y acordar con los stakeholders qué significa éxito.</div><div class="eg" data-i18n="m1.e">Post-fusión: 9 unidades de negocio, una sola hoja de ruta.</div></div>
+    <div class="step rv"><div class="k grad">01</div><div class="nm" data-i18n="m1.n">Estructurar el problema</div><div class="tg" data-i18n="m1.t">Separar síntomas de causas y acordar con los stakeholders qué significa éxito.</div><div class="eg" data-i18n="m1.e">Post-fusión: 9 unidades integradas alineando stakeholders locales y corporativos.</div></div>
     <div class="step rv"><div class="k grad">02</div><div class="nm" data-i18n="m2.n">Modelar el negocio</div><div class="tg" data-i18n="m2.t">Business case, CAPEX/OPEX y modelo operativo antes de elegir tecnología.</div><div class="eg" data-i18n="m2.e">ERP con CAPEX de $19MM MXN; −6% de OPEX anual de TI.</div></div>
     <div class="step rv"><div class="k grad">03</div><div class="nm" data-i18n="m3.n">Ejecutar por fases</div><div class="tg" data-i18n="m3.t">Entregas ágiles con los dueños de proceso y gestión del cambio desde el día uno.</div><div class="eg" data-i18n="m3.e">ISO 27001 por fases, sin interrumpir la operación.</div></div>
     <div class="step rv"><div class="k grad">04</div><div class="nm" data-i18n="m4.n">Medir y escalar</div><div class="tg" data-i18n="m4.t">Indicadores de adopción y de negocio que justifican el siguiente paso.</div><div class="eg" data-i18n="m4.e">Adopción de NetSuite del 25% al 90% en 3 países.</div></div>
@@ -596,6 +627,12 @@ const EN={
  'fit.kicker':'Role vs. experience',
  'fit.h':'What the role demands, <span class="grad">and where I have already proven it.</span>',
  'fit.p':'Each requirement of a senior leadership role in digital transformation and business strategy, matched with concrete evidence from my track record.',
+ 'rq':'What the role asks for',
+ 'f1.hl':'years of experience, 16 leading technology at multinationals',
+ 'f2.hl':'business units integrated IT/OT after the merger, with 100% operational continuity',
+ 'f3.hl':'headquarters I have reported to, plus the CEO and Board in LATAM',
+ 'f4.hl':'invoicing time, with SAT, SUNAT and DIAN compliance',
+ 'f5.hl':'financial reporting time with generative AI, case recognized by Oracle',
  'ev':'Evidence',
  'f1.t':'High-impact digital transformation and technology implementation projects',
  'f1.s':'Leading digital transformation, business analysis or technology implementation projects for 8+ years.',
@@ -643,7 +680,7 @@ const EN={
  'r5.l':'campuses supported in 5 years with a replicable operating model',
  'r6.l':'of 75 ISO 27001 controls deployed with no operational disruption','r6.c':'Independent consulting',
  'm.kicker':'How I work','m.h':'Structure, model, execute, <span class="grad">measure.</span>',
- 'm1.n':'Structure the problem','m1.t':'Separate symptoms from causes and agree with stakeholders on what success means.','m1.e':'Post-merger: 9 business units, a single roadmap.',
+ 'm1.n':'Structure the problem','m1.t':'Separate symptoms from causes and agree with stakeholders on what success means.','m1.e':'Post-merger: 9 units integrated by aligning local and corporate stakeholders.',
  'm2.n':'Model the business','m2.t':'Business case, CAPEX/OPEX and operating model before choosing technology.','m2.e':'ERP with $19M MXN CAPEX; −6% annual IT OPEX.',
  'm3.n':'Execute in phases','m3.t':'Agile delivery with process owners and change management from day one.','m3.e':'Phased ISO 27001 with no operational disruption.',
  'm4.n':'Measure and scale','m4.t':'Adoption and business metrics that justify the next step.','m4.e':'NetSuite adoption from 25% to 90% across 3 countries.',
@@ -711,6 +748,28 @@ counters();
   else{try{l=localStorage.getItem('fgg-lang');}catch(e){}}
   if(l==='en')setLang('en');
 })();
+/* perfil vs. experiencia: pestañas por requisito */
+{
+  const tabs=[...document.querySelectorAll('.ftab')],ps=tabs.map((t,i)=>document.getElementById('fp-'+i));
+  const pos=document.getElementById('fPos'),prev=document.getElementById('fPrev'),next=document.getElementById('fNext');
+  let cur=-1;
+  function show(i,focus){
+    if(i===cur)return;cur=i;
+    tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1;});
+    ps.forEach((p,j)=>{p.hidden=j!==i;p.classList.remove('show');});
+    void ps[i].offsetWidth;ps[i].classList.add('show');
+    pos.textContent=(i+1)+' / '+tabs.length;prev.disabled=i===0;next.disabled=i===tabs.length-1;
+    const row=tabs[i].parentElement;if(row.scrollWidth>row.clientWidth)row.scrollTo({left:tabs[i].offsetLeft-20,behavior:'smooth'});
+    if(focus)tabs[i].focus({preventScroll:true});
+    try{gtag('event','fit_requirement',{req:i,page:'td'});}catch(e){}
+  }
+  tabs.forEach((t,i)=>{t.onclick=()=>show(i);t.onkeydown=e=>{
+    if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();show(Math.min(i+1,tabs.length-1),true);}
+    if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();show(Math.max(i-1,0),true);}
+    if(e.key==='Home'){e.preventDefault();show(0,true);}if(e.key==='End'){e.preventDefault();show(tabs.length-1,true);}};});
+  prev.onclick=()=>show(Math.max(cur-1,0));next.onclick=()=>show(Math.min(cur+1,tabs.length-1));
+  show(0);
+}
 /* línea de tiempo de trayectoria */
 {
   const tabs=[...document.querySelectorAll('#tabs .tab')],dets=tabs.map((t,i)=>document.getElementById('det-'+i));
