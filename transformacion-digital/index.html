@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VC2D4V1FP5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-VC2D4V1FP5');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Fernando Gómez Guerrero — Transformación Digital, Estrategia de Negocio y Soluciones de IA</title>
+<meta name="description" content="Cómo 20+ años de trayectoria, 16 dirigiendo tecnología en multinacionales de México, Perú y Colombia, se traducen en transformación digital, estrategia de negocio y soluciones de IA con resultados medibles.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Mismo sistema visual que fherg15.github.io: tiles claros/oscuros a todo lo ancho, tipografía del sistema,
+   azul #0071e3 → violeta #7b61ff → rosa #d946a8. Contenido tomado sin cambios del CV de una página. */
+:root{
+  --bg:#fff;--tile:#f5f5f7;--ink:#1d1d1f;--mut:#6e6e73;--blk:#000;--blk2:#161617;--ln:#d2d2d7;
+  --blue:#0071e3;--blueh:#0077ed;--link:#0066cc;--linkd:#2997ff;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg);scroll-padding-top:52px}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.47059;letter-spacing:-.022em;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+
+/* NAV */
+.gnav{position:sticky;top:0;z-index:100;height:44px;background:rgba(255,255,255,.8);
+  backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid rgba(0,0,0,.08)}
+.gnav .in{max-width:1024px;height:100%;margin:0 auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.gnav .brand{font-size:.95rem;font-weight:600;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.gnav .links{display:flex;gap:26px}
+.gnav .links a{font-size:12px;color:#1d1d1f;opacity:.8;text-decoration:none;transition:opacity .2s;white-space:nowrap}
+.gnav .links a:hover{opacity:1}
+.gnav .rt{display:flex;align-items:center;gap:14px}
+.gnav .back{font-size:12px;color:var(--link);text-decoration:none;white-space:nowrap}
+.gnav .back:hover{text-decoration:underline}
+.lang{display:flex;background:rgba(0,0,0,.06);border-radius:980px;padding:2px}
+.lang button{border:0;background:transparent;color:var(--mut);font:600 11px var(--font);letter-spacing:.3px;padding:4px 10px;border-radius:980px;cursor:pointer;transition:.2s}
+.lang button.active{background:var(--ink);color:#fff}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;font:400 17px/1.17648 var(--font);letter-spacing:-.022em;
+  padding:11px 21px;border-radius:980px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn.fill{background:var(--blue);color:#fff}
+.btn.fill:hover{background:var(--blueh)}
+.btn.line{background:transparent;color:var(--link);border-color:var(--link)}
+.btn.line:hover{background:var(--link);color:#fff}
+.btn.sm{font-size:12px;padding:4px 12px}
+.dark .btn.line{color:var(--linkd);border-color:var(--linkd)}
+.dark .btn.line:hover{background:var(--linkd);color:#000}
+.btn.wa{background:#25d366;color:#fff}
+.btn.wa:hover{background:#1ebe57}
+.btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+
+/* tiles */
+main{display:flex;flex-direction:column;gap:12px;padding-bottom:12px}
+.tile{background:var(--tile);text-align:center;padding:84px 22px;overflow:hidden}
+.tile.dark{background:var(--blk);color:#f5f5f7}
+.tile.white{background:var(--bg)}
+.inner{max-width:1024px;margin:0 auto}
+.eyebrow{font-size:21px;font-weight:600;line-height:1.19048;letter-spacing:.011em;color:var(--ink)}
+.dark .eyebrow{color:#f5f5f7}
+.h1{font-size:clamp(2.5rem,6.4vw,5rem);font-weight:600;line-height:1.05;letter-spacing:-.03em;margin-top:6px}
+.h2{font-size:clamp(2.2rem,5.2vw,3.5rem);font-weight:600;line-height:1.07;letter-spacing:-.028em;max-width:840px;margin:0 auto}
+.sub{font-size:clamp(1.2rem,2.2vw,1.75rem);font-weight:400;line-height:1.2;letter-spacing:.004em;color:var(--ink);max-width:780px;margin:14px auto 0}
+.dark .sub{color:#f5f5f7}
+.grad{background:linear-gradient(92deg,#0071e3 0%,#7b61ff 55%,#d946a8 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.dark .grad{background:linear-gradient(92deg,#2997ff 0%,#9b7bff 55%,#f472b6 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.mut{color:var(--mut)}
+.dark .mut{color:#a1a1a6}
+.p{font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.5;color:var(--mut);max-width:780px;margin:22px auto 0}
+.p b{color:var(--ink);font-weight:600}
+.dark .p{color:#a1a1a6}
+.dark .p b{color:#f5f5f7}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.28,.11,.32,1),transform .8s cubic-bezier(.28,.11,.32,1)}
+.rv.in{opacity:1;transform:none}
+
+/* HERO */
+#hero{padding:72px 22px 0}
+.spec{display:grid;grid-template-columns:repeat(3,1fr);max-width:880px;margin:64px auto 0;border-top:1px solid var(--ln)}
+.spec .sp{padding:34px 18px 44px;border-left:1px solid var(--ln)}
+.spec .sp:first-child{border-left:0}
+.spec .n{font-size:clamp(2.4rem,5.4vw,4rem);font-weight:600;letter-spacing:-.035em;line-height:1}
+.spec .l{font-size:14px;color:var(--mut);margin-top:10px;line-height:1.3}
+
+/* FIT: requisito → evidencia */
+.fit{display:flex;flex-direction:column;gap:12px;margin-top:52px;text-align:left}
+.fr{display:grid;grid-template-columns:320px 1fr;gap:0;background:var(--tile);border-radius:28px;overflow:hidden}
+.fr .rq{background:var(--blk2);color:#f5f5f7;padding:36px 32px;display:flex;flex-direction:column;gap:14px}
+.fr .no{font-size:12px;font-weight:700;letter-spacing:.08em;color:#2997ff}
+.fr:nth-child(2) .no{color:#9b7bff}.fr:nth-child(3) .no{color:#f472b6}.fr:nth-child(4) .no{color:#ff9a6b}.fr:nth-child(5) .no{color:#4fd6c4}
+.fr .rt{font-size:clamp(1.3rem,2vw,1.6rem);font-weight:600;letter-spacing:-.025em;line-height:1.15}
+.fr .rs{font-size:14px;color:#a1a1a6;line-height:1.45}
+.fr .ev{padding:36px 36px 34px}
+.fr .evh{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.fr ul{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:14px}
+.fr li{position:relative;padding-left:22px;font-size:16px;line-height:1.5;color:var(--ink)}
+.fr li::before{content:'';position:absolute;left:0;top:10px;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.fr li b{font-weight:600}
+.fr li .src{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.kpis{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.kp{display:inline-block;font-size:13px;font-weight:600;padding:7px 15px;border-radius:980px;background:#fff;color:var(--ink);border:1px solid var(--ln)}
+.dark .kp,.orc .kp{background:rgba(255,255,255,.1);color:#f5f5f7;border:0}
+
+/* IA (tile negro) */
+.orc{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-top:48px;text-align:left}
+.orc .big{background:var(--blk2);border-radius:28px;padding:44px}
+.orc .big .tag{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#a1a1a6}
+.orc .big .t{font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:600;letter-spacing:-.025em;line-height:1.18;margin-top:14px}
+.orc .big .d{font-size:15px;color:#a1a1a6;margin-top:16px;line-height:1.5}
+.orc .big a{display:inline-block;margin-top:22px;color:var(--linkd);text-decoration:none;font-size:17px}
+.orc .big a:hover{text-decoration:underline}
+.orc .side{display:flex;flex-direction:column;gap:12px}
+.stat{background:#fff;border-radius:18px;padding:30px 28px}
+.stat .n{white-space:nowrap;font-size:clamp(2.1rem,3.8vw,3rem);font-weight:600;letter-spacing:-.035em;line-height:1}
+.stat .l{font-size:15px;color:var(--mut);margin-top:12px;line-height:1.35}
+.orc .side .stat{background:var(--blk2);flex:1;display:flex;flex-direction:column;justify-content:center;border-radius:28px}
+.orc .side .stat .n{color:#f5f5f7}
+.orc .side .stat .l{color:#a1a1a6}
+
+/* RESULTADOS */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:52px;text-align:left}
+.tile.white .stat{background:var(--tile)}
+.stat .ctx{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--link);margin-top:16px}
+
+/* MÉTODO */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:52px;text-align:left}
+.step{background:#fff;border-radius:18px;padding:28px 24px;display:flex;flex-direction:column}
+.step .k{font-size:2.2rem;font-weight:600;letter-spacing:-.04em;line-height:1}
+.step .nm{font-size:19px;font-weight:600;letter-spacing:-.02em;margin-top:18px}
+.step .tg{color:var(--mut);font-size:14px;margin-top:10px;line-height:1.55}
+.step .eg{margin-top:auto;padding-top:18px;font-size:13px;color:var(--ink);opacity:.85;line-height:1.45;border-top:1px solid var(--ln);margin-top:18px}
+
+/* TRAYECTORIA */
+.roles{display:flex;flex-direction:column;gap:12px;margin-top:52px;text-align:left}
+.role{background:var(--tile);border-radius:28px;padding:44px;display:grid;grid-template-columns:240px 1fr;gap:44px}
+.role .when{font-size:14px;font-weight:600;color:var(--blue)}
+.role .co{font-size:15px;color:var(--mut);margin-top:10px;line-height:1.45}
+.role .nm{font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:600;letter-spacing:-.028em;line-height:1.12}
+.role ul{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:12px}
+.role li{position:relative;padding-left:22px;font-size:16px;line-height:1.5;opacity:.9}
+.role li::before{content:'';position:absolute;left:0;top:10px;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.role:nth-child(2) .when{color:#7b61ff}.role:nth-child(2) li::before{background:#7b61ff}
+.role:nth-child(3) .when{color:#d946a8}.role:nth-child(3) li::before{background:#d946a8}
+.role:nth-child(4) .when{color:#e8890c}.role:nth-child(4) li::before{background:#e8890c}
+
+/* ESPECIALIDAD */
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:44px;max-width:900px;margin-left:auto;margin-right:auto}
+.chips span{font-size:15px;font-weight:500;padding:10px 18px;border-radius:980px;background:var(--blk2);color:#f5f5f7}
+
+/* FORMACIÓN */
+.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:52px;text-align:left}
+.edu .col{background:#fff;border-radius:18px;padding:34px 30px}
+.edu h3{font-size:21px;font-weight:600;letter-spacing:-.02em;margin-bottom:10px}
+.edu .it{padding:16px 0;border-top:1px solid var(--ln)}
+.edu .it:first-of-type{border-top:0}
+.edu .in{font-weight:600;font-size:16px;line-height:1.35}
+.edu .is{color:var(--mut);font-size:14px;margin-top:4px;line-height:1.4}
+
+/* CONTACTO + footer */
+#contacto{padding:110px 22px}
+footer{background:var(--tile);color:var(--mut);font-size:12px;line-height:1.6;padding:20px 22px 28px;text-align:center;border-top:1px solid var(--ln)}
+footer span{display:block;max-width:1024px;margin:0 auto}
+
+@media(max-width:1000px){
+  .gnav .links{gap:16px}
+  .fr{grid-template-columns:1fr}
+  .orc{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .role{grid-template-columns:1fr;gap:18px;padding:36px 28px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:860px){.gnav .links{display:none}}
+@media(max-width:760px){
+  .gnav .in{padding:0 16px}
+  .gnav .back{display:none}
+  .tile{padding:64px 20px}
+  #hero{padding:56px 20px 0}
+  .spec{grid-template-columns:1fr;margin-top:44px}
+  .spec .sp{border-left:0;border-top:1px solid var(--ln);padding:24px 10px}
+  .spec .sp:first-child{border-top:0}
+  .stats,.edu,.steps{grid-template-columns:1fr}
+  .fr .rq,.fr .ev{padding:28px 24px}
+  .orc .big{padding:30px 26px}
+  .btn{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="gnav"><div class="in">
+  <a class="brand" href="../">Fernando Gómez</a>
+  <nav class="links">
+    <a href="#perfil" data-i18n="n.fit">Perfil vs. experiencia</a>
+    <a href="#ia" data-i18n="n.ai">IA aplicada</a>
+    <a href="#resultados" data-i18n="n.res">Resultados</a>
+    <a href="#trayectoria" data-i18n="n.exp">Trayectoria</a>
+    <a href="#formacion" data-i18n="n.edu">Formación</a>
+  </nav>
+  <div class="rt">
+    <a class="back" href="../" data-i18n="n.back">← Sitio principal</a>
+    <div class="lang">
+      <button class="active" id="btn-es" onclick="setLang('es')">ES</button>
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+    <a class="btn fill sm" href="#contacto" data-i18n="n.cta">Contactar</a>
+  </div>
+</div></header>
+
+<main>
+
+<!-- HERO -->
+<section class="tile" id="hero"><div class="inner">
+  <div class="eyebrow rv" data-i18n="hero.kicker">Transformación Digital · Estrategia de Negocio · Soluciones de IA</div>
+  <h1 class="h1 rv" data-i18n="hero.h1">Del problema de negocio <span class="grad">al resultado medible.</span></h1>
+  <p class="sub rv" data-i18n="hero.lead">20+ años de trayectoria, 16 dirigiendo tecnología en multinacionales de México, Perú y Colombia. Consultor independiente desde 2026. Estructuro problemas complejos en hojas de ruta ejecutables.</p>
+  <div class="btns rv">
+    <a class="btn fill" href="#perfil" data-i18n="hero.b1">Ver cómo encajo</a>
+    <a class="btn line" href="#contacto" data-i18n="hero.b2">Contactar</a>
+  </div>
+  <div class="spec rv">
+    <div class="sp"><div class="n" data-count="20" data-suffix="+">0</div><div class="l" data-i18n="hs.1">años de trayectoria en tecnología y negocio</div></div>
+    <div class="sp"><div class="n" data-count="9">0</div><div class="l" data-i18n="hs.2">unidades de negocio integradas tras una fusión</div></div>
+    <div class="sp"><div class="n">−70%</div><div class="l" data-i18n="hs.3">tiempo de reportes con IA generativa (caso reconocido por Oracle)</div></div>
+  </div>
+</div></section>
+
+<!-- PERFIL VS EXPERIENCIA -->
+<section class="tile white" id="perfil"><div class="inner">
+  <div class="eyebrow rv" data-i18n="fit.kicker">Perfil vs. experiencia</div>
+  <h2 class="h2 rv" data-i18n="fit.h">Lo que el rol exige, <span class="grad">y dónde ya lo he demostrado.</span></h2>
+  <p class="p rv" data-i18n="fit.p">Cada requisito de un liderazgo senior en transformación digital y estrategia de negocio, contrastado con evidencia concreta de mi trayectoria.</p>
+
+  <div class="fit">
+    <!-- 1 -->
+    <div class="fr rv">
+      <div class="rq">
+        <span class="no">01</span>
+        <div class="rt" data-i18n="f1.t">Proyectos de alto impacto en transformación digital e implementación tecnológica</div>
+        <div class="rs" data-i18n="f1.s">Liderazgo de proyectos de transformación digital, análisis de negocio o implementación tecnológica durante 8+ años.</div>
+      </div>
+      <div class="ev">
+        <div class="evh" data-i18n="ev">Evidencia</div>
+        <ul>
+          <li data-i18n="f1.1"><b>20+ años de trayectoria, 16 dirigiendo tecnología</b> en multinacionales de México, Perú y Colombia; consultor independiente desde 05/2026 para firmas legales y organizaciones gremiales.</li>
+          <li data-i18n="f1.2">Dirigí en 18 meses la implementación del <b>ERP ENWIS (Microsoft Dynamics)</b> para 300 usuarios, con CAPEX de $19MM MXN: 99.7% de disponibilidad, −60% en tiempos de proceso y −50% en incidentes.</li>
+          <li data-i18n="f1.3">Impulsé la adopción de <b>Oracle NetSuite del 25% al 90% en 3 países</b>, estandarizando procesos bajo un gobierno unificado.</li>
+          <li data-i18n="f1.4">Escalé la plataforma tecnológica de <b>3 a 12 campus en 5 años</b> e implementé ERP, CRM y LMS para +900 usuarios con gestión del cambio.</li>
+        </ul>
+        <div class="kpis"><span class="kp">CAPEX $22MM MXN</span><span class="kp">Oracle NetSuite</span><span class="kp">Microsoft Dynamics</span><span class="kp">SAP</span></div>
+      </div>
+    </div>
+    <!-- 2 -->
+    <div class="fr rv">
+      <div class="rq">
+        <span class="no">02</span>
+        <div class="rt" data-i18n="f2.t">Estructuración de problemas complejos y modelado de negocio</div>
+        <div class="rs" data-i18n="f2.s">Convertir problemas ambiguos en hojas de ruta, business cases y modelos operativos.</div>
+      </div>
+      <div class="ev">
+        <div class="evh" data-i18n="ev">Evidencia</div>
+        <ul>
+          <li data-i18n="f2.1">Encabecé la <b>integración tecnológica post-fusión SUEZ–VEOLIA</b>, consolidando IT/OT de 9 unidades de negocio con 100% de continuidad operativa.</li>
+          <li data-i18n="f2.2">Generé un <b>diferenciador en licitaciones</b> al integrar ENWIS con Movilform (CAPEX $3MM MXN), ofreciendo autogestión y trazabilidad digital a clientes.</li>
+          <li data-i18n="f2.3">Definí la <b>hoja de ruta de migración a SAP</b> y el DRP con RTO/RPO; diseñé un <b>modelo operativo replicable</b> que soportó el crecimiento de 3 a 12 campus.</li>
+          <li data-i18n="f2.4">Business case y gestión de <b>CAPEX/OPEX</b>: reduje 6% el OPEX anual de TI ($5MM MXN) con 100% de cumplimiento de SLAs.</li>
+        </ul>
+        <div class="kpis"><span class="kp" data-i18n="f2.k1">Integración en M&amp;A</span><span class="kp">Business case</span><span class="kp" data-i18n="f2.k3">Hojas de ruta</span></div>
+      </div>
+    </div>
+    <!-- 3 -->
+    <div class="fr rv">
+      <div class="rq">
+        <span class="no">03</span>
+        <div class="rt" data-i18n="f3.t">Gestión de múltiples stakeholders</div>
+        <div class="rs" data-i18n="f3.s">Alinear a dirección general, consejos, corporativos internacionales y dueños de proceso.</div>
+      </div>
+      <div class="ev">
+        <div class="evh" data-i18n="ev">Evidencia</div>
+        <ul>
+          <li data-i18n="f3.1"><b>Reporte al CEO y al Consejo</b> en una operación LATAM de México, Perú y Colombia con ~350 usuarios.</li>
+          <li data-i18n="f3.2"><b>Reporte a corporativos en Francia y España</b> durante la integración post-fusión, alineando stakeholders locales y corporativos en 9 unidades de negocio.</li>
+          <li data-i18n="f3.3"><b>10 años de reporte a corporativo en Reino Unido</b> en una red internacional de escuelas.</li>
+          <li data-i18n="f3.4">Desplegué el 90% de 75 controles ISO 27001 <b>conduciendo un plan por fases con los dueños de proceso</b>, sin interrumpir la operación y con 99% de procesos sin observaciones.</li>
+        </ul>
+        <div class="kpis"><span class="kp" data-i18n="f3.k1">CEO y Consejo</span><span class="kp" data-i18n="f3.k2">Francia · España · Reino Unido</span><span class="kp" data-i18n="f3.k3">3 países LATAM</span></div>
+      </div>
+    </div>
+    <!-- 4 -->
+    <div class="fr rv">
+      <div class="rq">
+        <span class="no">04</span>
+        <div class="rt" data-i18n="f4.t">Mentalidad ágil, orientada a resultados y crecimiento del negocio</div>
+        <div class="rs" data-i18n="f4.s">Entregar valor rápido, medirlo y convertirlo en ventaja para el negocio.</div>
+      </div>
+      <div class="ev">
+        <div class="evh" data-i18n="ev">Evidencia</div>
+        <ul>
+          <li data-i18n="f4.1">Aceleré la <b>facturación de 48 horas a 3 minutos</b> con cumplimiento ante SAT, SUNAT y DIAN, al automatizar la facturación electrónica.</li>
+          <li data-i18n="f4.2">Rescaté plataformas LMS y CRM de ~70 usuarios, <b>del 20% al 90% de funcionalidad en uso</b>; digitalicé la gestión documental de una firma de 35 usuarios en 4 meses.</li>
+          <li data-i18n="f4.3">Implanté el <b>SGSI ISO 27001:2022 en 4 meses</b>.</li>
+          <li data-i18n="f4.4">Elevé la satisfacción de usuarios <b>de 60% a 94%</b> con KPIs de servicio ITIL y optimicé 12% el presupuesto de TI al migrar servicios a la nube.</li>
+        </ul>
+        <div class="kpis"><span class="kp">Agile / Scrum</span><span class="kp" data-i18n="f4.k2">Gestión del cambio</span><span class="kp">ITIL</span></div>
+      </div>
+    </div>
+    <!-- 5 -->
+    <div class="fr rv">
+      <div class="rq">
+        <span class="no">05</span>
+        <div class="rt" data-i18n="f5.t">Soluciones de IA aplicadas al negocio</div>
+        <div class="rs" data-i18n="f5.s">Llevar la IA generativa de la idea a un resultado de negocio medible.</div>
+      </div>
+      <div class="ev">
+        <div class="evh" data-i18n="ev">Evidencia</div>
+        <ul>
+          <li data-i18n="f5.1">Diseñé una solución de <b>IA generativa que integra Oracle NetSuite con Claude AI vía MCP</b>, reduciendo 70% el tiempo de reportes financieros, <b>reconocida por Oracle</b>.</li>
+          <li data-i18n="f5.2">Habilité <b>consultas en lenguaje natural sobre datos del ERP</b>.</li>
+          <li data-i18n="f5.3">Formación reciente: <b>AWS Introduction to Agentic AI on AWS (2026)</b> y AWS Cloud Practitioner Essentials (2026).</li>
+        </ul>
+        <div class="kpis"><span class="kp" data-i18n="f5.k1">IA generativa</span><span class="kp">MCP</span><span class="kp">Claude AI</span><span class="kp">AWS</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- IA -->
+<section class="tile dark" id="ia"><div class="inner">
+  <div class="eyebrow rv" data-i18n="ai.kicker">IA aplicada · Caso reconocido por Oracle</div>
+  <h2 class="h2 rv" data-i18n="ai.h">IA generativa que <span class="grad">mueve indicadores de negocio.</span></h2>
+  <div class="orc">
+    <div class="big rv">
+      <span class="tag">Oracle NetSuite × Claude AI · MCP</span>
+      <div class="t" data-i18n="ai.t">Consultas en lenguaje natural sobre los datos del ERP: −70% en el tiempo de reportes financieros.</div>
+      <div class="d" data-i18n="ai.d">Solución de IA generativa diseñada sobre Oracle NetSuite y Claude AI vía MCP, en una operación LATAM de México, Perú y Colombia. Caso reconocido por Oracle.</div>
+      <a href="../proyectos/netsuite-claude-mcp/" data-href-es="../proyectos/netsuite-claude-mcp/" data-href-en="../proyectos/netsuite-claude-mcp/en/" data-i18n="ai.a" onclick="gtag('event','project_open',{project:'netsuite-claude-mcp',from:'td'})">Ver el caso completo →</a>
+    </div>
+    <div class="side">
+      <div class="stat rv"><div class="n">−70%</div><div class="l" data-i18n="ai.k1">tiempo en reportes financieros</div></div>
+      <div class="stat rv"><div class="n">25% → 90%</div><div class="l" data-i18n="ai.k2">adopción de NetSuite en 3 países</div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- RESULTADOS -->
+<section class="tile white" id="resultados"><div class="inner">
+  <div class="eyebrow rv" data-i18n="res.kicker">Resultados</div>
+  <h2 class="h2 rv" data-i18n="res.h">Impacto que se mide <span class="grad">en el negocio.</span></h2>
+  <div class="stats">
+    <div class="stat rv"><div class="n">100%</div><div class="l" data-i18n="r1.l">continuidad operativa al integrar IT/OT de 9 unidades de negocio tras una fusión</div><div class="ctx">SUEZ → VEOLIA</div></div>
+    <div class="stat rv"><div class="n">48 h → 3 min</div><div class="l" data-i18n="r2.l">tiempo de facturación, con cumplimiento ante SAT, SUNAT y DIAN</div><div class="ctx">Human Corporis</div></div>
+    <div class="stat rv"><div class="n">−60%</div><div class="l" data-i18n="r3.l">en tiempos de proceso y −50% en incidentes con el nuevo ERP (300 usuarios)</div><div class="ctx">SUEZ → VEOLIA</div></div>
+    <div class="stat rv"><div class="n">−6%</div><div class="l" data-i18n="r4.l">OPEX anual de TI ($5MM MXN) con 100% de cumplimiento de SLAs</div><div class="ctx">SUEZ → VEOLIA</div></div>
+    <div class="stat rv"><div class="n">3 → 12</div><div class="l" data-i18n="r5.l">campus soportados en 5 años con un modelo operativo replicable</div><div class="ctx">International Schools Partnership</div></div>
+    <div class="stat rv"><div class="n">90%</div><div class="l" data-i18n="r6.l">de 75 controles ISO 27001 desplegados sin interrumpir la operación</div><div class="ctx" data-i18n="r6.c">Consultoría independiente</div></div>
+  </div>
+</div></section>
+
+<!-- MÉTODO -->
+<section class="tile" id="metodo"><div class="inner">
+  <div class="eyebrow rv" data-i18n="m.kicker">Cómo trabajo</div>
+  <h2 class="h2 rv" data-i18n="m.h">Estructurar, modelar, ejecutar, <span class="grad">medir.</span></h2>
+  <div class="steps">
+    <div class="step rv"><div class="k grad">01</div><div class="nm" data-i18n="m1.n">Estructurar el problema</div><div class="tg" data-i18n="m1.t">Separar síntomas de causas y acordar con los stakeholders qué significa éxito.</div><div class="eg" data-i18n="m1.e">Post-fusión: 9 unidades de negocio, una sola hoja de ruta.</div></div>
+    <div class="step rv"><div class="k grad">02</div><div class="nm" data-i18n="m2.n">Modelar el negocio</div><div class="tg" data-i18n="m2.t">Business case, CAPEX/OPEX y modelo operativo antes de elegir tecnología.</div><div class="eg" data-i18n="m2.e">ERP con CAPEX de $19MM MXN; −6% de OPEX anual de TI.</div></div>
+    <div class="step rv"><div class="k grad">03</div><div class="nm" data-i18n="m3.n">Ejecutar por fases</div><div class="tg" data-i18n="m3.t">Entregas ágiles con los dueños de proceso y gestión del cambio desde el día uno.</div><div class="eg" data-i18n="m3.e">ISO 27001 por fases, sin interrumpir la operación.</div></div>
+    <div class="step rv"><div class="k grad">04</div><div class="nm" data-i18n="m4.n">Medir y escalar</div><div class="tg" data-i18n="m4.t">Indicadores de adopción y de negocio que justifican el siguiente paso.</div><div class="eg" data-i18n="m4.e">Adopción de NetSuite del 25% al 90% en 3 países.</div></div>
+  </div>
+</div></section>
+
+<!-- TRAYECTORIA -->
+<section class="tile white" id="trayectoria"><div class="inner">
+  <div class="eyebrow rv" data-i18n="exp.kicker">Trayectoria</div>
+  <h2 class="h2 rv" data-i18n="exp.h">Transformación con <span class="grad">resultados en cada etapa.</span></h2>
+  <div class="roles">
+    <div class="role rv">
+      <div><div class="when" data-i18n="e1.w">05/2026 – Presente</div><div class="co" data-i18n="e1.c">Consultoría Independiente · Firmas legales y organizaciones gremiales</div></div>
+      <div><div class="nm" data-i18n="e1.n">Consultor Senior de Transformación Digital y TI</div>
+        <ul>
+          <li data-i18n="e1.1">Desplegué el 90% de 75 controles ISO 27001 sin interrumpir la operación, con 99% de procesos sin observaciones, al conducir un plan por fases con los dueños de proceso.</li>
+          <li data-i18n="e1.2">Rescaté las plataformas LMS y CRM de ~70 usuarios, del 20% al 90% de funcionalidad en uso, al reconfigurar flujos y acompañar la adopción; digitalicé la gestión documental (DMS) de una firma de 35 usuarios en 4 meses.</li>
+        </ul></div>
+    </div>
+    <div class="role rv">
+      <div><div class="when">08/2025 – 04/2026</div><div class="co" data-i18n="e2.c">Human Corporis · México, Perú, Colombia · ~350 usuarios · reporte al CEO y Consejo</div></div>
+      <div><div class="nm">LATAM IT Manager</div>
+        <ul>
+          <li data-i18n="e2.1">Diseñé una solución de IA generativa que integra Oracle NetSuite con Claude AI vía MCP, reduciendo 70% el tiempo de reportes financieros (reconocida por Oracle), al habilitar consultas en lenguaje natural sobre datos del ERP.</li>
+          <li data-i18n="e2.2">Impulsé la adopción de NetSuite del 25% al 90% en 3 países, al estandarizar procesos bajo un gobierno unificado.</li>
+          <li data-i18n="e2.3">Aceleré la facturación de 48 horas a 3 minutos con cumplimiento ante SAT, SUNAT y DIAN, al automatizar la facturación electrónica; implanté el SGSI ISO 27001:2022 en 4 meses.</li>
+        </ul></div>
+    </div>
+    <div class="role rv">
+      <div><div class="when">11/2020 – 07/2025</div><div class="co" data-i18n="e3.c">SUEZ → VEOLIA · México, Colombia · 9 unidades de negocio · CAPEX $22MM MXN · reporte a Francia y España</div></div>
+      <div><div class="nm" data-i18n="e3.n">Gerente de TI LATAM</div>
+        <ul>
+          <li data-i18n="e3.1">Encabecé la integración tecnológica post-fusión SUEZ–VEOLIA, consolidando IT/OT de 9 unidades con 100% de continuidad operativa, al alinear stakeholders locales y corporativos.</li>
+          <li data-i18n="e3.2">Transformé la operación de 300 usuarios con el ERP ENWIS (Microsoft Dynamics): 99.7% de disponibilidad, −60% en tiempos de proceso y −50% en incidentes, al dirigir su implementación en 18 meses (CAPEX $19MM MXN).</li>
+          <li data-i18n="e3.3">Generé un diferenciador en licitaciones, ofreciendo autogestión y trazabilidad digital a clientes, al integrar ENWIS con Movilform (CAPEX $3MM MXN).</li>
+          <li data-i18n="e3.4">Reduje 6% el OPEX anual de TI ($5MM MXN) con 100% de cumplimiento de SLAs, al optimizar servicios y proveedores; definí la hoja de ruta de migración a SAP y el DRP con RTO/RPO.</li>
+        </ul></div>
+    </div>
+    <div class="role rv">
+      <div><div class="when">08/2010 – 07/2020</div><div class="co" data-i18n="e4.c">International Schools Partnership · México · reporte a Reino Unido</div></div>
+      <div><div class="nm" data-i18n="e4.n">Subdirector de TI</div>
+        <ul>
+          <li data-i18n="e4.1">Escalé la plataforma tecnológica de 3 a 12 campus en 5 años, al diseñar un modelo operativo replicable, e implementé ERP, CRM y LMS para +900 usuarios con gestión del cambio.</li>
+          <li data-i18n="e4.2">Elevé la satisfacción de usuarios de 60% a 94% con KPIs de servicio ITIL, y optimicé 12% el presupuesto de TI al migrar servicios a la nube.</li>
+        </ul></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ESPECIALIDAD -->
+<section class="tile dark" id="especialidad"><div class="inner">
+  <div class="eyebrow rv" data-i18n="sk.kicker">Áreas de especialidad</div>
+  <h2 class="h2 rv" data-i18n="sk.h">Estrategia, tecnología y personas, <span class="grad">en la misma conversación.</span></h2>
+  <div class="chips rv">
+    <span data-i18n="sk.1">Transformación Digital</span><span data-i18n="sk.2">Estrategia de Negocio</span><span data-i18n="sk.3">Soluciones de IA (IA generativa, MCP, Claude AI)</span><span data-i18n="sk.4">Estructuración de Problemas Complejos</span><span data-i18n="sk.5">Business Case y CAPEX/OPEX</span><span data-i18n="sk.6">Gestión de Múltiples Stakeholders</span><span data-i18n="sk.7">Implementación Tecnológica (Oracle NetSuite, Microsoft Dynamics, SAP)</span><span data-i18n="sk.8">Integración en M&amp;A</span><span data-i18n="sk.9">Gestión del Cambio</span><span>Agile / Scrum</span><span>ISO 27001</span><span>AWS</span>
+  </div>
+</div></section>
+
+<!-- FORMACIÓN -->
+<section class="tile" id="formacion"><div class="inner">
+  <div class="eyebrow rv" data-i18n="ed.kicker">Formación</div>
+  <h2 class="h2 rv" data-i18n="ed.h">Educación, certificaciones e idiomas.</h2>
+  <div class="edu">
+    <div class="col rv"><h3 data-i18n="ed.c1">Educación</h3>
+      <div class="it"><div class="in" data-i18n="ed.1">Maestría en Seguridad en TI</div><div class="is">UNITEC · 2015</div></div>
+      <div class="it"><div class="in" data-i18n="ed.2">Lic. en Informática Administrativa</div><div class="is">UNITEC · 2007</div></div>
+    </div>
+    <div class="col rv"><h3 data-i18n="ed.c2">Certificaciones</h3>
+      <div class="it"><div class="in">Introduction to Agentic AI on AWS</div><div class="is">AWS · 2026</div></div>
+      <div class="it"><div class="in">AWS Cloud Practitioner Essentials</div><div class="is">AWS · 2026</div></div>
+    </div>
+    <div class="col rv"><h3 data-i18n="ed.c3">Idiomas</h3>
+      <div class="it"><div class="in" data-i18n="ed.3">Español</div></div>
+      <div class="it"><div class="in" data-i18n="ed.4">Inglés intermedio</div><div class="is" data-i18n="ed.4s">Lectura y escritura; 10 años de reporte a corporativo en Reino Unido</div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- CONTACTO -->
+<section class="tile dark" id="contacto"><div class="inner">
+  <h2 class="h2 rv" data-i18n="ct.h">Hablemos de tu próxima <span class="grad">transformación digital.</span></h2>
+  <p class="sub mut rv" data-i18n="ct.p">Resido en CDMX. Disponible para liderar iniciativas de transformación digital, estrategia de negocio y soluciones de IA.</p>
+  <div class="btns rv">
+    <a class="btn wa" href="https://wa.me/525579198319" target="_blank" rel="noopener" onclick="gtag('event','contact',{method:'whatsapp',page:'td'})">WhatsApp</a>
+    <a class="btn fill" href="mailto:fernando.gomez2201@gmail.com" data-i18n="ct.b1" onclick="gtag('event','contact',{method:'email',page:'td'})">Enviar correo</a>
+    <a class="btn line" href="https://www.linkedin.com/in/fer-gomez/" target="_blank" rel="noopener" data-i18n="ct.b2" onclick="gtag('event','contact',{method:'linkedin',page:'td'})">Conectar en LinkedIn</a>
+  </div>
+</div></section>
+
+</main>
+
+<footer><span data-i18n="footer">Fernando Gómez Guerrero · Transformación Digital, Estrategia de Negocio y Soluciones de IA · CDMX, México · +52 55 7919 8319 · fernando.gomez2201@gmail.com</span></footer>
+
+<script>
+const EN={
+ 'n.fit':'Role vs. experience','n.ai':'Applied AI','n.res':'Results','n.exp':'Experience','n.edu':'Education','n.back':'← Main site','n.cta':'Contact',
+ 'hero.kicker':'Digital Transformation · Business Strategy · AI Solutions',
+ 'hero.h1':'From business problem <span class="grad">to measurable result.</span>',
+ 'hero.lead':'20+ years of experience, 16 leading technology at multinationals in Mexico, Peru and Colombia. Independent consultant since 2026. I structure complex problems into executable roadmaps.',
+ 'hero.b1':'See how I fit','hero.b2':'Contact',
+ 'hs.1':'years of experience in technology and business','hs.2':'business units integrated after a merger','hs.3':'reporting time with generative AI (case recognized by Oracle)',
+ 'fit.kicker':'Role vs. experience',
+ 'fit.h':'What the role demands, <span class="grad">and where I have already proven it.</span>',
+ 'fit.p':'Each requirement of a senior leadership role in digital transformation and business strategy, matched with concrete evidence from my track record.',
+ 'ev':'Evidence',
+ 'f1.t':'High-impact digital transformation and technology implementation projects',
+ 'f1.s':'Leading digital transformation, business analysis or technology implementation projects for 8+ years.',
+ 'f1.1':'<b>20+ years of experience, 16 leading technology</b> at multinationals in Mexico, Peru and Colombia; independent consultant since 05/2026 for law firms and trade associations.',
+ 'f1.2':'Led the 18-month implementation of the <b>ENWIS ERP (Microsoft Dynamics)</b> for 300 users, with $19M MXN CAPEX: 99.7% availability, −60% process time and −50% incidents.',
+ 'f1.3':'Drove <b>Oracle NetSuite adoption from 25% to 90% across 3 countries</b> by standardizing processes under unified governance.',
+ 'f1.4':'Scaled the technology platform <b>from 3 to 12 campuses in 5 years</b> and implemented ERP, CRM and LMS for 900+ users with change management.',
+ 'f2.t':'Structuring complex problems and business modeling',
+ 'f2.s':'Turning ambiguous problems into roadmaps, business cases and operating models.',
+ 'f2.1':'Led the <b>post-merger technology integration of SUEZ–VEOLIA</b>, consolidating IT/OT across 9 business units with 100% operational continuity.',
+ 'f2.2':'Created a <b>differentiator in bids</b> by integrating ENWIS with Movilform ($3M MXN CAPEX), offering clients self-service and digital traceability.',
+ 'f2.3':'Defined the <b>SAP migration roadmap</b> and the DRP with RTO/RPO; designed a <b>replicable operating model</b> that supported growth from 3 to 12 campuses.',
+ 'f2.4':'Business case and <b>CAPEX/OPEX</b> management: cut annual IT OPEX by 6% ($5M MXN) with 100% SLA compliance.',
+ 'f2.k1':'M&amp;A integration','f2.k3':'Roadmaps',
+ 'f3.t':'Managing multiple stakeholders',
+ 'f3.s':'Aligning executive leadership, boards, international headquarters and process owners.',
+ 'f3.1':'<b>Reporting to the CEO and the Board</b> in a LATAM operation across Mexico, Peru and Colombia with ~350 users.',
+ 'f3.2':'<b>Reporting to headquarters in France and Spain</b> during the post-merger integration, aligning local and corporate stakeholders across 9 business units.',
+ 'f3.3':'<b>10 years reporting to headquarters in the United Kingdom</b> at an international school network.',
+ 'f3.4':'Deployed 90% of 75 ISO 27001 controls <b>by running a phased plan with process owners</b>, with no operational disruption and 99% of processes without findings.',
+ 'f3.k1':'CEO and Board','f3.k2':'France · Spain · United Kingdom','f3.k3':'3 LATAM countries',
+ 'f4.t':'Agile, results-driven, business-growth mindset',
+ 'f4.s':'Delivering value fast, measuring it and turning it into a business advantage.',
+ 'f4.1':'Accelerated <b>invoicing from 48 hours to 3 minutes</b> with SAT, SUNAT and DIAN compliance by automating e-invoicing.',
+ 'f4.2':'Rescued LMS and CRM platforms for ~70 users, <b>from 20% to 90% of functionality in use</b>; digitized document management for a 35-user firm in 4 months.',
+ 'f4.3':'Implemented an <b>ISO 27001:2022 ISMS in 4 months</b>.',
+ 'f4.4':'Raised user satisfaction <b>from 60% to 94%</b> with ITIL service KPIs and optimized the IT budget by 12% by moving services to the cloud.',
+ 'f4.k2':'Change management',
+ 'f5.t':'AI solutions applied to the business',
+ 'f5.s':'Taking generative AI from idea to measurable business outcome.',
+ 'f5.1':'Designed a <b>generative AI solution integrating Oracle NetSuite with Claude AI via MCP</b>, cutting financial reporting time by 70%, <b>recognized by Oracle</b>.',
+ 'f5.2':'Enabled <b>natural-language queries over ERP data</b>.',
+ 'f5.3':'Recent training: <b>AWS Introduction to Agentic AI on AWS (2026)</b> and AWS Cloud Practitioner Essentials (2026).',
+ 'f5.k1':'Generative AI',
+ 'ai.kicker':'Applied AI · Case recognized by Oracle',
+ 'ai.h':'Generative AI that <span class="grad">moves business metrics.</span>',
+ 'ai.t':'Natural-language queries over ERP data: −70% in financial reporting time.',
+ 'ai.d':'Generative AI solution designed on Oracle NetSuite and Claude AI via MCP, in a LATAM operation across Mexico, Peru and Colombia. Case recognized by Oracle.',
+ 'ai.a':'See the full case →','ai.k1':'financial reporting time','ai.k2':'NetSuite adoption across 3 countries',
+ 'res.kicker':'Results','res.h':'Impact measured <span class="grad">in the business.</span>',
+ 'r1.l':'operational continuity while integrating IT/OT across 9 business units after a merger',
+ 'r2.l':'invoicing time, with SAT, SUNAT and DIAN compliance',
+ 'r3.l':'process time and −50% incidents with the new ERP (300 users)',
+ 'r4.l':'annual IT OPEX ($5M MXN) with 100% SLA compliance',
+ 'r5.l':'campuses supported in 5 years with a replicable operating model',
+ 'r6.l':'of 75 ISO 27001 controls deployed with no operational disruption','r6.c':'Independent consulting',
+ 'm.kicker':'How I work','m.h':'Structure, model, execute, <span class="grad">measure.</span>',
+ 'm1.n':'Structure the problem','m1.t':'Separate symptoms from causes and agree with stakeholders on what success means.','m1.e':'Post-merger: 9 business units, a single roadmap.',
+ 'm2.n':'Model the business','m2.t':'Business case, CAPEX/OPEX and operating model before choosing technology.','m2.e':'ERP with $19M MXN CAPEX; −6% annual IT OPEX.',
+ 'm3.n':'Execute in phases','m3.t':'Agile delivery with process owners and change management from day one.','m3.e':'Phased ISO 27001 with no operational disruption.',
+ 'm4.n':'Measure and scale','m4.t':'Adoption and business metrics that justify the next step.','m4.e':'NetSuite adoption from 25% to 90% across 3 countries.',
+ 'exp.kicker':'Experience','exp.h':'Transformation with <span class="grad">results at every stage.</span>',
+ 'e1.w':'05/2026 – Present','e1.c':'Independent Consulting · Law firms and trade associations','e1.n':'Senior Digital Transformation and IT Consultant',
+ 'e1.1':'Deployed 90% of 75 ISO 27001 controls with no operational disruption and 99% of processes without findings, by running a phased plan with process owners.',
+ 'e1.2':'Rescued LMS and CRM platforms for ~70 users, from 20% to 90% of functionality in use, by reconfiguring workflows and supporting adoption; digitized document management (DMS) for a 35-user firm in 4 months.',
+ 'e2.c':'Human Corporis · Mexico, Peru, Colombia · ~350 users · reporting to the CEO and Board',
+ 'e2.1':'Designed a generative AI solution integrating Oracle NetSuite with Claude AI via MCP, cutting financial reporting time by 70% (recognized by Oracle), by enabling natural-language queries over ERP data.',
+ 'e2.2':'Drove NetSuite adoption from 25% to 90% across 3 countries by standardizing processes under unified governance.',
+ 'e2.3':'Accelerated invoicing from 48 hours to 3 minutes with SAT, SUNAT and DIAN compliance by automating e-invoicing; implemented an ISO 27001:2022 ISMS in 4 months.',
+ 'e3.c':'SUEZ → VEOLIA · Mexico, Colombia · 9 business units · $22M MXN CAPEX · reporting to France and Spain','e3.n':'LATAM IT Manager',
+ 'e3.1':'Led the SUEZ–VEOLIA post-merger technology integration, consolidating IT/OT across 9 units with 100% operational continuity, by aligning local and corporate stakeholders.',
+ 'e3.2':'Transformed operations for 300 users with the ENWIS ERP (Microsoft Dynamics): 99.7% availability, −60% process time and −50% incidents, by leading its 18-month implementation ($19M MXN CAPEX).',
+ 'e3.3':'Created a differentiator in bids, offering clients self-service and digital traceability, by integrating ENWIS with Movilform ($3M MXN CAPEX).',
+ 'e3.4':'Cut annual IT OPEX by 6% ($5M MXN) with 100% SLA compliance by optimizing services and vendors; defined the SAP migration roadmap and the DRP with RTO/RPO.',
+ 'e4.c':'International Schools Partnership · Mexico · reporting to the United Kingdom','e4.n':'Deputy IT Director',
+ 'e4.1':'Scaled the technology platform from 3 to 12 campuses in 5 years by designing a replicable operating model, and implemented ERP, CRM and LMS for 900+ users with change management.',
+ 'e4.2':'Raised user satisfaction from 60% to 94% with ITIL service KPIs, and optimized the IT budget by 12% by moving services to the cloud.',
+ 'sk.kicker':'Areas of expertise','sk.h':'Strategy, technology and people, <span class="grad">in the same conversation.</span>',
+ 'sk.1':'Digital Transformation','sk.2':'Business Strategy','sk.3':'AI Solutions (generative AI, MCP, Claude AI)','sk.4':'Complex Problem Structuring','sk.5':'Business Case and CAPEX/OPEX','sk.6':'Multi-Stakeholder Management','sk.7':'Technology Implementation (Oracle NetSuite, Microsoft Dynamics, SAP)','sk.8':'M&amp;A Integration','sk.9':'Change Management',
+ 'ed.kicker':'Education','ed.h':'Education, certifications and languages.','ed.c1':'Education','ed.c2':'Certifications','ed.c3':'Languages',
+ 'ed.1':'Master’s in IT Security','ed.2':'B.S. in Business Informatics','ed.3':'Spanish','ed.4':'Intermediate English','ed.4s':'Reading and writing; 10 years reporting to UK headquarters',
+ 'ct.h':'Let’s talk about your next <span class="grad">digital transformation.</span>',
+ 'ct.p':'Based in Mexico City. Available to lead digital transformation, business strategy and AI solution initiatives.',
+ 'ct.b1':'Send email','ct.b2':'Connect on LinkedIn',
+ 'footer':'Fernando Gómez Guerrero · Digital Transformation, Business Strategy and AI Solutions · Mexico City, Mexico · +52 55 7919 8319 · fernando.gomez2201@gmail.com'
+};
+const ES={};
+document.querySelectorAll('[data-i18n]').forEach(el=>{ES[el.dataset.i18n]=el.innerHTML;});
+const TITLE={es:document.title,en:'Fernando Gómez Guerrero — Digital Transformation, Business Strategy and AI Solutions'};
+
+function setLang(l){
+  const d=l==='en'?EN:ES;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const v=d[el.dataset.i18n];if(v!==undefined)el.innerHTML=v;});
+  document.querySelectorAll('[data-href-'+l+']').forEach(a=>{a.href=a.getAttribute('data-href-'+l);});
+  document.documentElement.lang=l;document.title=TITLE[l];
+  document.getElementById('btn-es').classList.toggle('active',l==='es');
+  document.getElementById('btn-en').classList.toggle('active',l==='en');
+  try{localStorage.setItem('fgg-lang',l);}catch(e){}
+}
+
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+function counters(){
+  const co=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;co.unobserve(el);
+    const to=+el.dataset.count,suf=el.dataset.suffix||'',t0=performance.now(),dur=1200;
+    (function step(t){const k=Math.min(1,(t-t0)/dur),v=Math.round(to*(1-Math.pow(1-k,3)));el.textContent=v+suf;if(k<1)requestAnimationFrame(step);})(t0);});},{threshold:.4});
+  document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+}
+counters();
+
+(function(){
+  let l=null;
+  const q=new URLSearchParams(location.search).get('lang');
+  if(q==='en'||q==='es')l=q;
+  else{try{l=localStorage.getItem('fgg-lang');}catch(e){}}
+  if(l==='en')setLang('en');
+})();
+</script>
+</body>
+</html>
