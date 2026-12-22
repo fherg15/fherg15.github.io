@@ -30,6 +30,17 @@ p{text-wrap:pretty}a{color:inherit}button,input,textarea{font:inherit;color:inhe
 .stage{border-radius:var(--rad);background:var(--stage);color:var(--vink);min-height:250px;display:grid;place-items:center;padding:28px}
 .viz{width:100%;max-width:460px;color:var(--vink)}.viz text{font:700 14px var(--ff);text-anchor:middle;fill:var(--von)}.viz text.c{font-size:12px;fill:var(--stage)}.viz rect{fill:var(--vink)}.viz .d{fill:none;stroke:currentColor;stroke-width:2}.viz path{fill:none}.viz .on{fill:var(--vac)}
 .bars p{font-weight:600;margin-bottom:14px}.bars div{margin-bottom:14px}.bars span{display:block;font-size:15px;margin-bottom:5px}.bars b{display:flex;align-items:center;justify-content:flex-end;height:46px;padding:0 12px;font-size:20px;border:2px solid currentColor}.bars b.on{background:var(--vac);color:var(--von);border-color:var(--vac)}.bars u{display:block;text-decoration:none;box-shadow:inset 0 0 0 2px currentColor}
+.x{width:44px;height:44px;font-size:28px;line-height:1;flex:none}.qv .x{background:var(--card);border-radius:50%;position:absolute;right:8px;top:8px;z-index:1}
+.fab{position:fixed;right:max(16px,2vw);bottom:18px;z-index:40;display:flex;align-items:center;gap:10px;min-height:54px;padding:0 22px 0 18px;font-weight:600;background:var(--fab);color:var(--fabi);border-radius:var(--radp);box-shadow:0 6px 24px #0004}.fab svg{width:24px;height:24px}
+.chat{position:fixed;right:max(16px,2vw);bottom:86px;z-index:41;width:min(392px,calc(100vw - 32px));height:min(610px,calc(100dvh - 110px));background:var(--card);color:var(--ink);border-radius:var(--rad);box-shadow:0 18px 60px #0005,0 0 0 1px var(--ln);display:flex;flex-direction:column;overflow:hidden}.chat[hidden]{display:none}
+.chat header{display:flex;justify-content:space-between;align-items:center;padding:10px 8px 10px 20px;background:var(--fab);color:var(--fabi)}.chat header b{font-size:20px}.stp{font-size:14px;margin-left:12px}.chat header :focus-visible{outline-color:currentColor}
+.log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.4}.log>*{flex:none}
+.bot,.me{max-width:88%;padding:11px 15px;border-radius:14px}.bot{background:var(--soft);border-bottom-left-radius:3px}.me{background:var(--ink);color:var(--bg);align-self:flex-end;border-bottom-right-radius:3px;overflow-wrap:anywhere}
+.opts{display:grid;gap:8px}.opts button{min-height:46px;padding:9px 15px;text-align:left;border:1.5px solid var(--ink);border-radius:12px;font-weight:500;line-height:1.25}.opts button:hover{background:var(--ink);color:var(--bg)}.opts .q{border-style:dashed}
+.frm label,.out label{font-size:14px;font-weight:600;display:block;margin:8px 0 5px}.frm input,.out textarea{width:100%;font-size:16px;padding:11px 13px;border:1.5px solid var(--ink);border-radius:10px;background:var(--card)}.out textarea{resize:vertical;display:block;margin-bottom:10px;line-height:1.4}
+.frm button{width:100%;min-height:48px;margin-top:12px;background:var(--fab);color:var(--fabi);border-radius:10px;font-weight:600}
+.out a{display:block;padding:10px 15px;margin-bottom:8px;border:1.5px solid var(--ink);border-radius:12px;text-decoration:none}.out a:hover{background:var(--ink);color:var(--bg)}.out a b,.out a span{display:block;overflow-wrap:anywhere}.out a span{font-size:14px}#cok{font-size:14px;font-weight:600}.again{min-height:44px;padding:0;text-decoration:underline;font-size:15px}
+.note{padding:10px 18px;font-size:13px;line-height:1.35;color:var(--mut);border-top:1px solid var(--ln)}
 @media(max-width:860px){.sheet header,.cols{grid-template-columns:1fr}.qv[open]{grid-template-columns:1fr}.qv .stage{min-height:0;padding:22px 22px 18px}.qv .viz{max-width:300px}}
 @media(max-width:560px){.qb .kp dt{font-size:16px}body{font-size:16px}.kp{gap:12px}.chatting .fab{display:none}.chat{right:0;bottom:0;width:100vw;height:min(640px,92dvh);border-radius:18px 18px 0 0}.sheet .kp{grid-template-columns:1fr}.sheet .kp div{display:grid;grid-template-columns:9.5rem 1fr;align-items:center;gap:12px}.fab{min-height:50px;padding:0 18px 0 14px}.stage{min-height:200px;padding:20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -91,20 +102,41 @@ section.s{padding-block:clamp(52px,7vw,104px)}
 .dash .n{margin:0;color:var(--ac)}.suave{background:var(--soft)}#trayectoria .bar a{background:var(--soft)}#trayectoria .bar a:hover{background:var(--cob)}
 .sc .kp{margin-bottom:0;margin-top:auto;padding-top:16px}.sc .l>p{margin-bottom:22px}.sc .l>.pcat{margin-bottom:0}.sc .l>.rec{margin:0 0 22px}
 .fo span{white-space:normal;text-align:right}
+/* Cinta y avance de lectura */
+#avance{position:absolute;left:0;bottom:0;width:100%;height:4px;background:var(--lima);transform:scaleX(0);transform-origin:left}
+.cinta{position:relative;overflow:hidden;background:var(--lima);color:#0c0d12;--foc:#0c0d12}.pista{display:flex;width:max-content;animation:cinta 34s linear infinite}.pista ul{display:flex;flex:none}.pista li{display:flex;align-items:center;font-weight:750;font-stretch:112%;font-size:19px;padding:15px 0;white-space:nowrap}.pista li::after{content:"";width:12px;height:12px;margin:0 26px;background:#1433d6;border-radius:50%}.pista li:nth-child(even)::after{border-radius:0;transform:rotate(45deg)}@keyframes cinta{to{transform:translateX(-50%)}}
+#pausa{position:absolute;right:0;top:0;bottom:0;min-width:96px;background:#0c0d12;color:#fff;font-size:14px;font-weight:600}.pausado .pista,.pausado .on{animation-play-state:paused}
+/* Movimiento: solo si la persona no pidió reducirlo */
+.pal{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}.pal>span{display:inline-block;animation:sube .7s cubic-bezier(.2,.8,.2,1) var(--r) both}@keyframes sube{from{transform:translateY(110%)}}
+.mov .mz>*{animation:pieza .6s cubic-bezier(.3,1.4,.5,1) var(--r) both}@keyframes pieza{from{opacity:0;transform:scale(.4) rotate(-25deg)}}
+.mov .hero .rol,.mov .hero .lead,.mov .hero .acts{animation:entra .7s .35s ease-out both}@keyframes entra{from{opacity:0;transform:translateY(18px)}}
+.ap{opacity:0;transform:translateY(34px);transition:opacity .6s var(--r,0s),transform .7s cubic-bezier(.2,.8,.2,1) var(--r,0s)}.ap.ve{opacity:1;transform:none}.lst .ap{transform:translateX(-46px)}.lst .ap.ve{transform:none}.sc.ap{opacity:1;transform:none;transition:none}
+.ap:not(.ve) .ba i{animation-play-state:paused}.ap .ba i{animation-duration:1.1s;animation-delay:var(--r)}
+.bar.ap{opacity:1;transform:none}.bar.ap a{clip-path:inset(0 100% 0 0);transition:clip-path .7s ease-out}.bar.ap a:nth-child(2){transition-delay:.35s}.bar.ap a:nth-child(3){transition-delay:.6s}.bar.ap a:nth-child(4){transition-delay:.8s}.bar.ap.ve a{clip-path:inset(0)}
+.sc.ap .bars b{clip-path:inset(0 100% 0 0);transition:clip-path 1s .2s cubic-bezier(.2,.8,.2,1)}.sc.ap.ve .bars b{clip-path:inset(0)}
+.mov .net .on{animation:late 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes late{50%{transform:scale(1.18)}}
+.inc.ap .tls li{opacity:0;transform:scale(.86);transition:opacity .4s,transform .5s cubic-bezier(.3,1.4,.5,1)}.inc.ap.ve .tls li{opacity:1;transform:none;transition-delay:.12s}.inc.ap.ve .tls li:nth-child(2){transition-delay:.22s}.inc.ap.ve .tls li:nth-child(3){transition-delay:.32s}.inc.ap.ve .tls li:nth-child(4){transition-delay:.42s}
+.btn,.chip,.fab{transition:transform .2s,background .2s,color .2s}.btn:hover,.chip:hover,.fab:hover{transform:translateY(-3px)}
+.mov .fab{animation:entra .6s 1.2s ease-out both}
+.chat:not([hidden]){animation:abre .28s cubic-bezier(.2,.8,.2,1)}@keyframes abre{from{opacity:0;transform:translateY(24px) scale(.96)}}.m{animation:abre .3s ease-out}
+.esc{display:inline-flex;gap:5px;padding:6px 0}.esc i{width:8px;height:8px;border-radius:50%;background:currentColor;animation:punto 1s infinite}.esc i:nth-child(2){animation-delay:.15s}.esc i:nth-child(3){animation-delay:.3s}@keyframes punto{0%,60%,100%{opacity:.3}30%{opacity:1;transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.pista{width:auto;overflow-x:auto}}@media print{.cinta{display:none}}
 @media(max-width:600px){.hero .acts{display:grid;gap:10px}.hero .btn{flex:none;width:100%}.pj .lst li{grid-template-columns:1fr}.fo li{display:grid;grid-template-columns:minmax(0,1fr) fit-content(45%);align-items:baseline}.fo span{min-width:min-content}.bar a{min-width:44px;font-size:14px;padding:9px 4px}}
 
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Contenido</a>
-<header id="nav"><nav class="w" aria-label="Principal"><a class="me0" href="#">Gerencia de TI</a><a class="l" href="#puesto">El puesto</a><a class="l" href="#resultados">Resultados</a><a class="l" href="#proyectos">Proyectos</a><a class="l" href="#trayectoria">Trayectoria</a><a href="#contacto">Contacto</a></nav></header>
+<header id="nav"><nav class="w" aria-label="Principal"><a class="me0" href="#">Gerencia de TI</a><a class="l" href="#puesto">El puesto</a><a class="l" href="#resultados">Resultados</a><a class="l" href="#proyectos">Proyectos</a><a class="l" href="#trayectoria">Trayectoria</a><a href="#contacto">Contacto</a></nav><i id="avance" aria-hidden="true"></i></header>
 <main id="main">
 <div class="hero"><div class="w"><div>
 <p class="rol">Gerente General de Tecnologías de la Información</p>
 <h1>Dieciséis años dirigiendo TI para que la operación no se detenga</h1>
 <p class="lead">Más de 20 años de trayectoria, 16 en dirección y gerencia de TI en México, Perú y Colombia. Experiencia comprobable en seguridad de la información, actualización tecnológica y mejora de procesos.</p>
-<div class="acts"><a class="btn" href="#puesto"><span>Ver cómo cubro el puesto</span></a><a class="btn alt" data-wa target="_blank" rel="noopener"><span>Escribir por WhatsApp</span></a></div></div>
+<div class="acts"><a class="btn" href="#puesto"><span>Ver cómo cubro el puesto</span></a><button type="button" class="btn alt" data-chat><span>Hablemos</span></button></div></div>
 <div class="mz" id="mz"></div></div></div>
+
+<div class="cinta"><div class="pista" id="cinta"></div><button type="button" id="pausa" aria-pressed="false">Pausar</button></div>
 
 <section class="s pj" id="puesto"><div class="w"><div class="sh"><h2>El puesto, punto por punto</h2><p>Siete responsabilidades y un resultado que respalda cada una.</p></div><ul class="lst" id="lst"></ul></div></section>
 
@@ -117,10 +149,12 @@ section.s{padding-block:clamp(52px,7vw,104px)}
 <section class="s w" id="especialidades"><div class="sh"><h2>Especialidades</h2></div><div id="esp"></div></section>
 
 <section class="s w fc" id="contacto"><div><h2>Requisitos y formación</h2><ul class="fo" id="fo"></ul></div>
-<div class="ct"><h2>Hablemos</h2><p>Con gusto amplío cualquiera de estos resultados en una entrevista.</p><div class="acts" style="margin-top:22px"><a class="btn" data-wa target="_blank" rel="noopener"><span>Escribir por WhatsApp</span></a></div>
+<div class="ct"><h2>Hablemos</h2><p>Con gusto amplío cualquiera de estos resultados en una entrevista.</p><div class="acts" style="margin-top:22px"><button type="button" class="btn" data-chat><span>Iniciar conversación</span></button><a class="btn alt" data-wa target="_blank" rel="noopener"><span>WhatsApp</span></a></div>
 <dl><div><dt>Teléfono</dt><dd><a href="tel:+525579198319">+52 55-7919-8319</a></dd></div><div><dt>Ciudad</dt><dd>Ciudad de México, a menos de 1 hora de la sede</dd></div></dl></div></section>
 </main>
 <footer id="foot" class="w">Gerencia de TI · Ciudad de México. Los nombres de personas y empresas se omiten por confidencialidad.</footer>
+<section class="chat" id="chat" role="dialog" aria-label="Hablemos" hidden></section>
+<button type="button" class="fab" data-chat aria-controls="chat" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Hablemos</span></button>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -200,6 +234,21 @@ const requisitos=[
   ['Fundamentos de nube e IA con agentes','Cursos 2026'],
   ['Certificación PMP','En preparación'],
   ['Inglés técnico','Intermedio de negocios']];
+const cinta=['ISO 27001','ERP','Nube','Continuidad operativa','ITIL','COBIT','Ciberseguridad','Presupuesto de TI','Infraestructura y redes','Mejora de procesos'];
+
+/* Chatbot: motivos de contacto [botón, texto del mensaje] y preguntas [pregunta, respuesta] */
+const motivos=[
+  ['Agendar una entrevista','me gustaría agendar una entrevista contigo'],
+  ['Hablar de la vacante','me gustaría platicarte de la vacante de Gerente de TI'],
+  ['Conocer tu experiencia','me gustaría conocer más de tu experiencia']];
+const faq=[
+  ['¿Qué experiencia tienes en seguridad?','Implanté un SGSI ISO 27001:2022 en 4 meses y desplegué el 90% de 75 controles sin interrumpir la operación. También tengo una maestría en seguridad de TI.'],
+  ['¿Cómo aseguras la continuidad?','Con un plan de recuperación con RTO y RPO, respaldos en la nube y 2 simulacros al año. La recuperación del ERP bajó de 36 a 4 horas.'],
+  ['¿Con qué ERP has trabajado?','Con 4 plataformas empresariales. Implementé un ERP para 300 usuarios en 18 meses y estandaricé otro en 3 países.'],
+  ['¿Qué equipo y presupuesto has manejado?','Equipos de hasta 15 personas, $22 MM MXN de CAPEX en proyectos y $5 MM MXN de OPEX anual.'],
+  ['¿Cómo trabajas con proveedores?','Renegocio contratos, consolido proveedores y mido niveles de servicio. Así bajó 6% el OPEX con 100% de los SLA cumplidos.'],
+  ['¿Cumples con la formación requerida?','Sí. Soy titulado de la Licenciatura en Informática Administrativa, tengo maestría en seguridad de TI y preparo la certificación PMP.'],
+  ['¿Dónde te ubicas?','En Ciudad de México, a menos de 1 hora de la sede.']];
 /* ===== Fin del contenido ===== */
 
 $$('[data-wa]').forEach(a=>a.href=WA);
@@ -208,7 +257,8 @@ $$('[data-wa]').forEach(a=>a.href=WA);
 const formas=['border-radius:0','border-radius:50%','border-radius:0 100% 0 0','border-radius:100% 0 0 0','clip-path:polygon(0 0,100% 0,0 100%)','clip-path:polygon(100% 0,100% 100%,0 100%)','border-radius:50% 50% 0 0','border-radius:0 100% 0 100%','clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)'];
 const tono={b:'var(--cob)',l:'var(--lima)',c:'var(--cie)',k:'light-dark(#0c0d12,#4a5276)'},fondo=[['var(--cob)','#fff'],['var(--lima)','#0c0d12'],['var(--cie)','#0c0d12'],['light-dark(#0c0d12,#2d3350)','#fff']];
 $('#mz').innerHTML='#0 l1 c2 k4 c0 b6 #1 b8 b3 c1 k1 #2 #3 l4 c7 b1'.split(' ').map(c=>{if(c[0]==='#'){const d=cifras[c[1]],f=fondo[c[1]];return `<a class="dt" href="#${d[2]}" style="--c:${f[0]};--i:${f[1]}"><b>${d[0]}</b><span>${d[1]}</span></a>`}return `<div aria-hidden="true"><s style="--c:${tono[c[0]]};${formas[+c[1]]}"></s></div>`}).join('');
-if(!quieto)setInterval(()=>{if(document.hidden)return;const s=$$('.mz s'),e=s[Math.floor(Math.random()*s.length)];e.style.borderRadius=e.style.clipPath='';e.style.cssText+=';'+formas[Math.floor(Math.random()*formas.length)]},1500);
+let pausa=quieto;
+if(!quieto)setInterval(()=>{if(document.hidden||pausa)return;const s=$$('.mz s'),e=s[Math.floor(Math.random()*s.length)];e.style.borderRadius=e.style.clipPath='';e.style.cssText+=';'+formas[Math.floor(Math.random()*formas.length)]},650);
 
 $('#lst').innerHTML=puesto.map(p=>`<li><b>${p[0]}</b><div><h3>${p[1]}</h3><p>${p[2]}</p></div></li>`).join('');
 
@@ -216,7 +266,7 @@ $('#lst').innerHTML=puesto.map(p=>`<li><b>${p[0]}</b><div><h3>${p[1]}</h3><p>${p
 let ar='';
 const tablero=()=>{$('#dash').innerHTML=resultados.filter(r=>!ar||r.area===ar).map(r=>`<li><p class="n">${r.n}</p><h3>${r.t}</h3><div class="ba"><span>${r.a}</span><i style="width:${r.pa}%"></i><b>${r.d}</b><i class="d" style="width:max(4px,${r.pd}%)"></i></div><p>${r.c}</p></li>`).join('')};
 $('#fil').innerHTML=[['','Todos'],...Object.entries(areas)].map(([k,v])=>`<button type="button" class="chip" data-a="${k}" aria-pressed="${!k}">${v}</button>`).join('');
-$('#fil').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;ar=b.dataset.a;$$('[data-a]').forEach(x=>x.setAttribute('aria-pressed',x===b));tablero()});
+$('#fil').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;ar=b.dataset.a;$$('[data-a]').forEach(x=>x.setAttribute('aria-pressed',x===b));tablero();animar($('#dash'))});
 tablero();
 
 /* Proyectos: gráfica propia y carrusel */
@@ -241,6 +291,51 @@ $('#bar').innerHTML=etapas.map((e,i)=>`<a href="#etapa-${i}" style="flex:${(e.fi
 $('#et').innerHTML=etapas.map((e,i)=>`<li id="etapa-${i}"><p class="f">${e.f}</p><h3>${e.r}</h3><p class="s0">${e.s}</p><p class="n">${e.n}</p><p class="nl">${e.nl}</p><ul>${e.l.map(l=>`<li>${l}</li>`).join('')}</ul></li>`).join('');
 $('#esp').innerHTML=temas.map((t,j)=>`<div class="inc"><h3>${t[0]}</h3><ul class="tls" style="--n:${t[1].length}">${t[1].map(e=>`<li style="--c:${fondo[j][0]};--i:${fondo[j][1]}"><b>${e[0]}</b><span>${e[1]}</span></li>`).join('')}</ul></div>`).join('');
 $('#fo').innerHTML=requisitos.map(f=>`<li><b>${f[0]}</b><span>${f[1]}</span></li>`).join('');
+/* Cinta de temas, con pausa para todo el movimiento continuo */
+$('#cinta').innerHTML=[0,1].map(i=>`<ul${i?' aria-hidden="true"':''}>${cinta.map(t=>`<li>${t}</li>`).join('')}</ul>`).join('');
+$('#pausa').hidden=quieto;
+$('#pausa').addEventListener('click',e=>{pausa=!pausa;document.body.classList.toggle('pausado',pausa);e.target.setAttribute('aria-pressed',pausa);e.target.textContent=pausa?'Reanudar':'Pausar'});
+
+/* Animaciones de entrada: aparecen, crecen y cuentan al llegar a la pantalla */
+const contar=e=>{const o=e.firstChild;if(!o||o.nodeType!==3)return;const t=o.data,m=t.match(/^([^\d<]*)(\d+(?:\.\d+)?)(\D*)$/);if(!m)return;const fin=+m[2],dec=(m[2].split('.')[1]||'').length,t0=performance.now();const paso=n=>{const k=Math.min(1,(n-t0)/1100),v=fin*(1-(1-k)**3);o.data=k<1?m[1]+v.toFixed(dec)+m[3]:t;if(k<1)requestAnimationFrame(paso)};requestAnimationFrame(paso)};
+const NUM='.n,.lst b,.big,.kp dt,.dt b';
+const ver=e=>{if(e.classList.contains('ve'))return;e.classList.add('ve');if(e.matches(NUM))contar(e);e.querySelectorAll(NUM).forEach(contar)};
+const vista=quieto?null:new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){vista.unobserve(x.target);ver(x.target)}}),{threshold:.18});
+const animar=r=>{if(!vista)return;r.querySelectorAll('.sh,.lst>li,.dash>li,.sc,.bar,.et>li,.inc,.fo>li,.ct').forEach(e=>{const h=[...e.parentElement.children].indexOf(e);e.style.setProperty('--r',(e.matches('.dash>li')?h%3:e.matches('.et>li')?h:0)*90+'ms');e.classList.add('ap');vista.observe(e)})};
+if(!quieto){
+  const h=$('h1');h.innerHTML=h.textContent.split(' ').map((p,i)=>`<span class="pal"><span style="--r:${i*55}ms">${p}</span></span>`).join(' ');
+  $$('#mz>*').forEach((e,i)=>e.style.setProperty('--r',i*45+'ms'));
+  document.body.classList.add('mov');$$('.mz .dt b').forEach(contar);animar(document);
+  addEventListener('beforeprint',()=>$$('.ap').forEach(e=>e.classList.add('ve')));
+}
+const avance=()=>{const m=document.documentElement.scrollHeight-innerHeight;$('#avance').style.transform=`scaleX(${m>0?Math.min(1,scrollY/m):0})`};
+addEventListener('scroll',()=>requestAnimationFrame(avance),{passive:true});avance();
+
+/* Chatbot guiado: motivo, nombre y empresa, mensaje. Nada se envía ni se guarda aquí. */
+const chat=$('#chat'),fab=$('.fab'),q=s=>chat.querySelector(s);let mot=null,ultimo=null,turno=0;
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const di=(quien,html)=>{const d=document.createElement('div');d.className='m '+quien;d.innerHTML=html;q('.log').append(d);return d};
+const bajar=d=>{const l=q('.log');l.scrollTop=d?Math.max(0,d.offsetTop-l.offsetTop-12):l.scrollHeight};
+const paso=n=>q('.stp').textContent=`Paso ${n} de 3`;
+const quitar=()=>chat.querySelectorAll('.opts').forEach(o=>o.remove());
+/* El bot "escribe" un momento antes de responder */
+const responde=(html,luego)=>{const mio=++turno,d=di('bot','<span class="esc" aria-label="Escribiendo"><i></i><i></i><i></i></span>');bajar();setTimeout(()=>{if(mio!==turno)return;d.innerHTML=html;if(luego)luego(d)},quieto?0:650)};
+const botones=(l,extra)=>di('opts',l+(extra||''));
+const bMot=()=>motivos.map((m,i)=>`<button type="button" data-mot="${i}">${m[0]}</button>`).join('');
+const iniciar=()=>{turno++;chat.innerHTML='<header><div><b>Hablemos</b><span class="stp"></span></div><button type="button" class="x" data-chatx aria-label="Cerrar">×</button></header><div class="log" aria-live="polite" tabindex="0"></div><p class="note">Asistente guiado. No envía ni guarda nada: tú mandas el mensaje.</p>';paso(1);di('bot','Hola, soy el asistente de este sitio. ¿Qué necesitas?');botones(bMot(),'<button type="button" class="q" data-faqs>Tengo una pregunta</button>')};
+const preguntas=()=>{quitar();botones(faq.map((f,i)=>`<button type="button" data-q="${i}">${f[0]}</button>`).join(''));bajar();q('.opts button').focus({preventScroll:true})};
+const contestar=i=>{quitar();const d=di('me',faq[i][0]);responde(faq[i][1],()=>{botones('<button type="button" class="q" data-faqs>Otra pregunta</button>',bMot());bajar(d);q('.opts button').focus({preventScroll:true})})};
+const elegir=i=>{mot=motivos[i];quitar();di('me',mot[0]);paso(2);responde('¿Con quién hablo? Los dos datos son opcionales.',()=>{di('frm','<form id="cform"><label for="cn">Nombre</label><input id="cn" autocomplete="name" maxlength="80"><label for="ce">Empresa</label><input id="ce" autocomplete="organization" maxlength="80"><button type="submit">Continuar</button></form>');bajar();q('#cn').focus({preventScroll:true})})};
+const enlace=()=>q('[data-ch]').href=WA.split('?')[0]+'?text='+encodeURIComponent(q('#cmsg').value);
+const canal=()=>{const n=q('#cn').value.trim(),e=q('#ce').value.trim();q('.frm').remove();di('me',esc([n,e].filter(Boolean).join(', ')||'Prefiero no decirlo'));paso(3);
+  const quien=n?`soy ${n}${e?' de '+e:''}. Vi`:e?`te escribo de ${e}. Vi`:'vi';
+  responde('Tu mensaje está listo. Puedes editarlo antes de mandarlo.',d=>{di('out',`<label for="cmsg">Mensaje</label><textarea id="cmsg" rows="4">${esc(`Hola, ${quien} tu sitio web y ${mot[1]}.`)}</textarea><a data-ch target="_blank" rel="noopener"><b>Enviar por WhatsApp</b><span>+52 55-7919-8319</span></a><button type="button" class="again" data-again>Empezar de nuevo</button>`);enlace();q('#cmsg').addEventListener('input',enlace);bajar(d);q('#cmsg').focus({preventScroll:true})})};
+const abrir=de=>{ultimo=de;chat.hidden=false;document.body.classList.add('chatting');fab.setAttribute('aria-expanded','true');if(!chat.innerHTML)iniciar();const b=q('.opts button,.frm input,textarea');if(b)b.focus({preventScroll:true})};
+const cerrar=()=>{chat.hidden=true;document.body.classList.remove('chatting');fab.setAttribute('aria-expanded','false');if(ultimo)ultimo.focus({preventScroll:true})};
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if('chat' in d)chat.hidden?abrir(t):cerrar();else if('chatx' in d)cerrar();else if(d.mot)elegir(+d.mot);else if('faqs' in d)preguntas();else if(d.q)contestar(+d.q);else if('again' in d){iniciar();q('.opts button').focus()}});
+document.addEventListener('submit',e=>{if(e.target.id==='cform'){e.preventDefault();canal()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!chat.hidden)cerrar()});
 if(location.hash){const e=document.getElementById(location.hash.slice(1));if(e)e.scrollIntoView()}
 }
 </script>
