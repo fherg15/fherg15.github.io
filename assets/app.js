@@ -1,8 +1,10 @@
 /* Lógica compartida: idioma, rutas, buscador de proyectos, ficha, vista rápida y chat guiado. */
 (function () {
   const D = window.DATOS, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
-  let lang = 'es';
-  try { lang = localStorage.getItem('fgg-lang') || (/^en/i.test(navigator.language) ? 'en' : 'es'); } catch (e) {}
+  /* data-fija: el idioma lo da la ruta (/…/ o /…/en/) y no la preferencia guardada */
+  const raiz = document.documentElement, fija = 'fija' in raiz.dataset;
+  let lang = fija ? raiz.lang : 'es';
+  if (fija) { try { localStorage.setItem('fgg-lang', lang); } catch (e) {} } else try { lang = localStorage.getItem('fgg-lang') || (/^en/i.test(navigator.language) ? 'en' : 'es'); } catch (e) {}
   const T = p => Array.isArray(p) ? p[lang === 'en' ? 1 : 0] : p;
   const X = (es, en) => lang === 'en' ? en : es;
   const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -136,8 +138,9 @@
 
   /* Rutas: #proyectos, #proyecto-id y secciones de la portada */
   function route(first) {
+    if (tema.solo) return;
     const h = location.hash.slice(1), p = h.startsWith('proyecto-') && D.proyectos.find(x => 'proyecto-' + x.id === h);
-    const v = p ? h : h === 'proyectos' ? 'zona' : 'home', main = $('#main');
+    const v = p ? h : tema.zona || h === 'proyectos' ? 'zona' : 'home', main = $('#main');
     if (v !== view) {
       view = v; document.body.dataset.view = p ? 'ficha' : v;
       main.innerHTML = p ? sheet(p) : v === 'zona' ? zone() : tema.home();
@@ -149,7 +152,7 @@
     const el = h && document.getElementById(h); if (el) el.scrollIntoView(); else if (first !== true && v === 'home') scrollTo(0, 0);
   }
   function draw() {
-    document.documentElement.lang = lang; document.title = X('Fernando Gómez Guerrero — Director / Gerente Senior de TI LATAM', 'Fernando Gómez Guerrero — IT Director / Senior IT Manager, LATAM'); $('#nav').innerHTML = tema.nav(); $('#foot').innerHTML = tema.foot();
+    raiz.lang = lang; if (!fija) document.title = X('Fernando Gómez Guerrero — Director / Gerente Senior de TI LATAM', 'Fernando Gómez Guerrero — IT Director / Senior IT Manager, LATAM'); $('#nav').innerHTML = tema.nav(); $('#foot').innerHTML = tema.foot();
     $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
     fab.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>${X('Hablemos', 'Let’s talk')}</span>`;
     chat.innerHTML = ''; if (!chat.hidden) start();
@@ -157,7 +160,8 @@
 
   document.addEventListener('click', e => {
     const t = e.target.closest('button,a'); if (!t) return; const d = t.dataset;
-    if (d.lang) { if (d.lang !== lang) { const y = scrollY; lang = d.lang; try { localStorage.setItem('fgg-lang', lang); } catch (x) {} track('idioma', { idioma: lang }); draw(); view = null; const main = $('#main'), h = location.hash; route(true); scrollTo({ top: y, behavior: 'instant' }); $(`[data-lang=${lang}]`).focus({ preventScroll: true }); } }
+    if (d.lang && fija) { if (d.lang !== lang) { track('idioma', { idioma: d.lang }); location.href = new URL($(`link[hreflang=${d.lang}]`).href).pathname + location.hash; } }
+    else if (d.lang) { if (d.lang !== lang) { const y = scrollY; lang = d.lang; try { localStorage.setItem('fgg-lang', lang); } catch (x) {} track('idioma', { idioma: lang }); draw(); view = null; const main = $('#main'), h = location.hash; route(true); scrollTo({ top: y, behavior: 'instant' }); $(`[data-lang=${lang}]`).focus({ preventScroll: true }); } }
     else if ('chat' in d) chat.hidden ? openChat(t) : closeChat();
     else if ('chatx' in d) closeChat();
     else if (d.mot) pick(+d.mot); else if ('faqs' in d) faqs(); else if (d.q) answer(+d.q);
@@ -167,7 +171,7 @@
     else if (d.f) { f[d.f] = f[d.f] === d.v ? '' : d.v; track('filtro', { tipo: d.f, valor: d.v }); drawList(); }
     else if (t.id === 'pclear') { Object.keys(f).forEach(k => f[k] = ''); $('#pq').value = ''; drawList(); $('#pq').focus(); }
     else if (d.find !== undefined) { Object.keys(f).forEach(k => f[k] = ''); f.q = d.find; view = null; if (location.hash === '#proyectos') route(); }
-    if (t.hash && t.hash === location.hash && t.host === location.host) { e.preventDefault(); route(); }
+    if (!tema.solo && t.hash && t.hash === location.hash && t.pathname === location.pathname && t.host === location.host) { e.preventDefault(); route(); }
     if (d.t) track('clic', { id: d.t });
   });
   document.addEventListener('input', e => { if (e.target.id === 'pq') { f.q = e.target.value; drawList(); } });
@@ -176,5 +180,12 @@
   addEventListener('hashchange', () => { if (dlg.open) dlg.close(); route(); });
 
   const langs = () => `<div class="lang" role="group" aria-label="${X('Idioma', 'Language')}"><button type="button" data-lang="es" lang="es">ES</button><button type="button" data-lang="en" lang="en">EN</button></div>`;
-  window.App = { D, T, X, esc, $, $$, viz, kpis, btn, chatBtn, arrow, langs, track, start(t) { tema = t; draw(); route(true); } };
+  /* Menú y pie de todo el sitio. b: '' en la portada, '/' en las demás páginas */
+  const menu = (b, aqui) => {
+    const s = [['resultados', X('Resultados', 'Results')], ['trayectoria', X('Trayectoria', 'Career')], ['especialidades', X('Especialidades', 'Expertise')]];
+    const pr = b ? '/proyectos/' + (lang === 'en' ? 'en/' : '') : '#proyectos';
+    return `<nav class="w" aria-label="${X('Principal', 'Main')}"><a class="me0" href="${b || '#'}">Fernando Gómez</a>${s.map(l => `<a class="l" href="${b}#${l[0]}">${l[1]}</a>`).join('')}<a href="${pr}"${aqui === 'proyectos' ? ' aria-current="page"' : ''}>${X('Proyectos', 'Projects')}</a><a class="l" href="${b}#contacto">${X('Contacto', 'Contact')}</a>${langs()}</nav>`;
+  };
+  const pie = () => `Fernando Gómez Guerrero · ${T(D.rol)} · ${X('Ciudad de México', 'Mexico City')}`;
+  window.App = { D, menu, pie, T, X, esc, $, $$, viz, kpis, btn, chatBtn, arrow, langs, track, start(t) { tema = t; draw(); route(true); } };
 })();
